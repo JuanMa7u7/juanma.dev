@@ -14,10 +14,11 @@ const AboutMe = ({ id, title, ref }) => {
         <Box id={id} ref={ref} className={CLASSES.section}>
             <Typography variant={isXS ? "h3" : "h2"} className={CLASSES.title}>{title}</Typography>
             <Typography variant="h6" className={CLASSES.aboutMe}>{LANGUAGE.messages["about-me.content1"]}</Typography>
+            <Typography variant="h6" className={CLASSES.languages}>{LANGUAGE.messages["about-me.languages"]}</Typography>
             <Typography variant="h5" className={CLASSES.currently}>{LANGUAGE.messages["about-me.content2"]}</Typography>
             <Typography variant="h6" className={CLASSES.contact}>
                 {LANGUAGE.messages["about-me.content3"]}
-                <Link className={CLASSES.link} href={`mailto:${import.meta.env.VITE_EMAIL}`}>juan@ma.dev</Link>
+                <Link className={CLASSES.link} href={`mailto:${import.meta.env.VITE_EMAIL}`}>{import.meta.env.VITE_EMAIL}</Link>
             </Typography>
             <Typography variant="h6">
                 {LANGUAGE.messages["about-me.content4"]}
@@ -27,7 +28,7 @@ const AboutMe = ({ id, title, ref }) => {
     );
 }
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(() => ({
     section: {
         // maxWidth: '70%',
         marginRight: "40px",
@@ -44,6 +45,10 @@ const useStyles = makeStyles((theme) => ({
     aboutMe: {
         // maxWidth: '80%',
         paddingBottom: '50px',
+    },
+    languages: {
+        paddingBottom: '50px',
+        fontWeight: 'bold',
     },
     currently: {
         color: 'var(--main-red)',

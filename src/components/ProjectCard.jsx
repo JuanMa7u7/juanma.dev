@@ -24,7 +24,7 @@ const ProjectCard = ({ project }) => {
                 image={media}
                 title={name}
             />
-            <CardContent sx={{ height: 160 }}>
+            <CardContent sx={{ minHeight: 160 }}>
                 <Typography gutterBottom variant="h7" sx={{ color: 'var(--main-red)' }} component="div">{name}</Typography>
                 <Typography variant="body2" sx={{ color: 'var(--main-white)' }}>{description}</Typography>
                 <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', justifyContent: "center", paddingTop: '12px' }}>
@@ -41,7 +41,7 @@ const ProjectCard = ({ project }) => {
     );
 }
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(() => ({
     cardActions: {
         display: 'block',
         justifyContent: 'center',

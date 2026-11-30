@@ -13,6 +13,20 @@ const Portfolio = ({ id, title, ref }) => {
     const isXS = useMediaQuery(theme.breakpoints.up('xs'));
     const PROJECTS = [
         {
+            name: 'GasoHub',
+            description: LANGUAGE.messages["portfolio.gasoerp.description"],
+            media: '/img/gasohub.jpg',
+            technologies: ['ts', 'nextjs', 'material-ui', 'sqlserver', 'prisma', 'docker', 'azure'],
+            links: {}
+        },
+        {
+            name: 'GasoHub Super Admin',
+            description: LANGUAGE.messages["portfolio.gasoadmin.description"],
+            media: '/img/gasohub-super-admin.jpg',
+            technologies: ['ts', 'nextjs', 'material-ui', 'sqlserver', 'prisma'],
+            links: {}
+        },
+        {
             name: 'Fatrian ERP',
             description: LANGUAGE.messages["portfolio.fatrian.description"],
             media: '/img/erp.jpg',
@@ -42,6 +56,15 @@ const Portfolio = ({ id, title, ref }) => {
                 web: 'https://shifra-spa.com/'
             }
         },
+        {
+            name: 'NixOS Infrastructure',
+            description: LANGUAGE.messages["portfolio.nixos.description"],
+            media: '/img/nixos.png',
+            technologies: ['linux', 'nixos', 'docker'],
+            links: {
+                repository: 'https://github.com/JuanMa7u7/nixos'
+            }
+        },
     ];
     return (
         <Box id={id} ref={ref} className={CLASSES.section} sx={{ maxWidth: !isXS ? '90%' : '100%' }}>
@@ -55,7 +78,7 @@ const Portfolio = ({ id, title, ref }) => {
     );
 }
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(() => ({
     section: {
         maxWidth: '90%',
         minHeight: "100vh",
