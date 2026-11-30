@@ -1,0 +1,107 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import SectionHeader from '../components/astro/SectionHeader.astro';
+import Breadcrumbs from '../components/astro/Breadcrumbs.astro';
+import Panel from '../components/astro/Panel.astro';
+import RetroButton from '../components/astro/RetroButton.astro';
+import { buildSeo } from '../lib/seo.ts';
+import { breadcrumbJsonLd, personWebSiteJsonLd } from '../lib/structured.ts';
+import { useTranslations } from '../i18n/ui.ts';
+import { localizePath } from '../i18n/utils.ts';
+import { siteConfig } from '../data/site.ts';
+import { profile } from '../data/profile.ts';
+import type { Locale } from '../types/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const site = Astro.site ?? siteConfig.defaultSiteUrl;
+const currentPath = Astro.url.pathname;
+const breadcrumbs = [{ label: t('nav.home'), href: '/' }, { label: t('nav.about') }];
+const seo = buildSeo({
+  site,
+  locale,
+  path: '/about/',
+  title: t('meta.about.title'),
+  description: t('meta.about.description'),
+  type: 'profile',
+});
+const structuredData = [
+  ...personWebSiteJsonLd(site, locale),
+  breadcrumbJsonLd(site, locale, breadcrumbs),
+];
+---
+
+<PageLayout locale={locale} seo={seo} structuredData={structuredData} currentPath={currentPath}>
+  <Breadcrumbs items={breadcrumbs} locale={locale} />
+
+  <div class="mt-8">
+    <SectionHeader
+      level="h1"
+      index="01 / ABOUT"
+      title={t('about.title')}
+      description={t('about.description')}
+    />
+  </div>
+
+  <div class="grid gap-8 lg:grid-cols-[1.3fr_0.7fr]">
+    <div class="grid gap-6">
+      <Panel class="p-6">
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">
+          {t('about.background')}
+        </p>
+        <p class="mt-4 text-lg leading-8">{profile.intro[locale]}</p>
+        <div class="mt-6 grid gap-4">
+          {profile.about[locale].map((paragraph) => (
+            <p class="leading-7 text-muted">{paragraph}</p>
+          ))}
+        </div>
+      </Panel>
+
+      <Panel class="p-6">
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">
+          {t('about.philosophy')}
+        </p>
+        <p class="mt-4 text-lg leading-8">{profile.philosophy[locale]}</p>
+      </Panel>
+    </div>
+
+    <div class="grid gap-6">
+      <Panel class="p-6">
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">{t('about.interests')}</p>
+        <ul class="mt-4 grid gap-2 text-sm text-muted">
+          {profile.interests[locale].map((interest) => (
+            <li class="flex gap-3">
+              <span class="text-accent" aria-hidden="true">
+                ›
+              </span>
+              {interest}
+            </li>
+          ))}
+        </ul>
+      </Panel>
+
+      <Panel class="p-6">
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">{t('about.direction')}</p>
+        <p class="mt-4 leading-7">{profile.direction[locale]}</p>
+      </Panel>
+
+      <Panel class="p-6">
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">{t('about.languages')}</p>
+        <p class="mt-4 text-sm text-muted">{profile.languages[locale]}</p>
+      </Panel>
+    </div>
+  </div>
+
+  <div class="mt-10 flex flex-wrap gap-3">
+    <RetroButton href={localizePath(locale, '/experience/')}>
+      {t('home.experienceLink')}
+    </RetroButton>
+    <RetroButton href={localizePath(locale, '/contact/')} variant="secondary">
+      {t('home.ctaContact')}
+    </RetroButton>
+  </div>
+</PageLayout>

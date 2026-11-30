@@ -1,0 +1,195 @@
+---
+import { render } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import Breadcrumbs from '../components/astro/Breadcrumbs.astro';
+import Panel from '../components/astro/Panel.astro';
+import TechnologyBadge from '../components/astro/TechnologyBadge.astro';
+import RetroButton from '../components/astro/RetroButton.astro';
+import Prose from '../components/astro/Prose.astro';
+import { buildSeo } from '../lib/seo.ts';
+import { breadcrumbJsonLd, projectJsonLd } from '../lib/structured.ts';
+import { projectHasDetails } from '../lib/project.ts';
+import type { ProjectEntry } from '../lib/content.ts';
+import { useTranslations } from '../i18n/ui.ts';
+import { localizePath } from '../i18n/utils.ts';
+import { siteConfig } from '../data/site.ts';
+import type { Locale } from '../types/index.ts';
+
+interface Props {
+  locale: Locale;
+  entry: ProjectEntry;
+}
+
+const { locale, entry } = Astro.props;
+const project = entry.data;
+const t = useTranslations(locale);
+const site = Astro.site ?? siteConfig.defaultSiteUrl;
+const currentPath = Astro.url.pathname;
+const breadcrumbs = [
+  { label: t('nav.home'), href: '/' },
+  { label: t('nav.projects'), href: '/projects/' },
+  { label: project.title },
+];
+const seo = buildSeo({
+  site,
+  locale,
+  path: `/projects/${project.slug}/`,
+  title: `${project.title} · ${t('meta.project.title')}`,
+  description: project.description,
+  type: 'article',
+});
+const structuredData = [
+  ...projectJsonLd(site, locale, project, `/projects/${project.slug}/`),
+  breadcrumbJsonLd(site, locale, breadcrumbs),
+];
+const { Content } = await render(entry);
+const hasDetails = projectHasDetails(project);
+---
+
+<PageLayout locale={locale} seo={seo} structuredData={structuredData} currentPath={currentPath}>
+  <Breadcrumbs items={breadcrumbs} locale={locale} />
+
+  <article class="mt-8">
+    <header class="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">
+          {project.category === 'professional'
+            ? t('projects.professional')
+            : t('projects.personal')}
+        </p>
+        <h1 class="mt-3 text-4xl md:text-6xl">{project.title}</h1>
+        <p class="mt-5 max-w-2xl text-lg leading-8 text-muted">{project.description}</p>
+      </div>
+
+      <dl class="grid gap-3 sm:grid-cols-2">
+        <div class="panel p-4">
+          <dt class="fact-list__label">{t('project.role')}</dt>
+          <dd class="fact-list__value">{project.role}</dd>
+        </div>
+        <div class="panel p-4">
+          <dt class="fact-list__label">{t('project.period')}</dt>
+          <dd class="fact-list__value">{project.period}</dd>
+        </div>
+      </dl>
+    </header>
+
+    <div class="project-cover mt-8 min-h-40" data-category={project.category} aria-hidden="true">
+      {project.title}
+    </div>
+
+    <div class="mt-8 flex flex-wrap gap-2">
+      {project.technologies.map((technology) => (
+        <TechnologyBadge label={technology} />
+      ))}
+    </div>
+
+    {project.confidential && (
+      <Panel class="mt-8 border-accent-secondary p-5">
+        <p class="font-mono text-xs uppercase tracking-wider text-accent-secondary">
+          {t('project.confidential')}
+        </p>
+        <p class="mt-2 text-sm leading-6 text-muted">{t('common.confidential')}</p>
+      </Panel>
+    )}
+
+    {hasDetails && (
+      <div class="mt-10 grid gap-6">
+        {project.problem && (
+          <Panel class="p-6">
+            <h2 class="text-2xl">{t('project.problem')}</h2>
+            <p class="mt-3 leading-7 text-muted">{project.problem}</p>
+          </Panel>
+        )}
+
+        {project.solution && (
+          <Panel class="p-6">
+            <h2 class="text-2xl">{t('project.solution')}</h2>
+            <p class="mt-3 leading-7 text-muted">{project.solution}</p>
+          </Panel>
+        )}
+
+        {project.architecture && project.architecture.length > 0 && (
+          <Panel class="p-6">
+            <h2 class="text-2xl">{t('project.architecture')}</h2>
+            <ul class="mt-3 grid gap-2 text-muted">
+              {project.architecture.map((item) => (
+                <li class="flex gap-3">
+                  <span class="text-accent" aria-hidden="true">
+                    ›
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        )}
+
+        {project.challenges && project.challenges.length > 0 && (
+          <Panel class="p-6">
+            <h2 class="text-2xl">{t('project.challenges')}</h2>
+            <div class="mt-4 grid gap-4">
+              {project.challenges.map((challenge) => (
+                <div>
+                  <h3 class="text-lg text-accent">{challenge.title}</h3>
+                  <p class="mt-1 leading-7 text-muted">{challenge.description}</p>
+                </div>
+              ))}
+            </div>
+          </Panel>
+        )}
+
+        {project.outcomes && project.outcomes.length > 0 && (
+          <Panel class="p-6">
+            <h2 class="text-2xl">{t('project.outcomes')}</h2>
+            <ul class="mt-3 grid gap-2 text-muted">
+              {project.outcomes.map((outcome) => (
+                <li class="flex gap-3">
+                  <span class="text-accent" aria-hidden="true">
+                    ›
+                  </span>
+                  {outcome}
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        )}
+      </div>
+    )}
+
+    {!hasDetails && <p class="mt-8 font-mono text-sm text-muted">{t('common.noDetails')}</p>}
+
+    {entry.body && (
+      <div class="mt-10">
+        <Prose>
+          <Content />
+        </Prose>
+      </div>
+    )}
+
+    <div class="mt-10 flex flex-wrap gap-3">
+      <RetroButton href={localizePath(locale, '/projects/')} variant="secondary">
+        {t('project.back')}
+      </RetroButton>
+      {project.demoUrl && (
+        <RetroButton
+          href={project.demoUrl}
+          variant="ghost"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t('project.demo')}
+        </RetroButton>
+      )}
+      {project.repositoryUrl && (
+        <RetroButton
+          href={project.repositoryUrl}
+          variant="ghost"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t('project.repository')}
+        </RetroButton>
+      )}
+    </div>
+  </article>
+</PageLayout>

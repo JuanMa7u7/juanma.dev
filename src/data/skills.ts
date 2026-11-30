@@ -1,0 +1,122 @@
+import type { SkillCategory } from '../lib/schemas.ts';
+
+export const skillCategories: SkillCategory[] = [
+  {
+    id: 'frontend',
+    name: { en: 'Frontend', es: 'Frontend' },
+    description: {
+      en: 'Interfaces and application UI for enterprise products.',
+      es: 'Interfaces y UI de aplicaciones para productos empresariales.',
+    },
+    tier: 'established',
+    items: [
+      'React',
+      'Next.js',
+      'TypeScript',
+      'JavaScript',
+      'HTML',
+      'CSS',
+      'Tailwind CSS',
+      'Material UI',
+      'Bootstrap',
+      'jQuery',
+    ],
+  },
+  {
+    id: 'backend',
+    name: { en: 'Backend', es: 'Backend' },
+    description: {
+      en: 'APIs, services, authentication, and business logic.',
+      es: 'APIs, servicios, autenticación y lógica de negocio.',
+    },
+    tier: 'established',
+    items: [
+      'Node.js',
+      'Express.js',
+      'REST APIs',
+      'Prisma',
+      '.NET / C#',
+      'PHP',
+      'Authentication flows',
+      'Two-factor authentication',
+      'Role-based access control',
+      'Audit logging',
+    ],
+  },
+  {
+    id: 'databases',
+    name: { en: 'Databases', es: 'Bases de datos' },
+    description: {
+      en: 'Relational data modeling, migrations, and query performance.',
+      es: 'Modelado relacional de datos, migraciones y rendimiento de consultas.',
+    },
+    tier: 'established',
+    items: [
+      'SQL Server',
+      'Azure SQL Database',
+      'MySQL',
+      'PostgreSQL (Supabase)',
+      'Data modeling',
+      'Query optimization',
+      'Stored procedures',
+      'Schema migrations',
+    ],
+  },
+  {
+    id: 'cloud',
+    name: { en: 'Cloud and Infrastructure', es: 'Nube e infraestructura' },
+    description: {
+      en: 'Cloud services and infrastructure for web applications.',
+      es: 'Servicios en la nube e infraestructura para aplicaciones web.',
+    },
+    tier: 'established',
+    items: ['Microsoft Azure', 'AWS', 'AWS Amplify', 'Amazon S3', 'Route 53', 'Linux'],
+  },
+  {
+    id: 'devops',
+    name: { en: 'DevOps', es: 'DevOps' },
+    description: {
+      en: 'Containers, CI/CD, and deployment workflows.',
+      es: 'Contenedores, CI/CD y flujos de despliegue.',
+    },
+    tier: 'established',
+    items: ['Docker', 'GitHub Actions', 'CI/CD pipelines', 'Nginx'],
+  },
+  {
+    id: 'ai',
+    name: { en: 'AI Engineering', es: 'Ingeniería de IA' },
+    description: {
+      en: 'AI-assisted engineering is established practice; LLM product capabilities are currently being explored, not presented as production experience.',
+      es: 'La ingeniería asistida por IA es una práctica establecida; las capacidades de productos con LLM se están explorando actualmente y no se presentan como experiencia de producción.',
+    },
+    tier: 'developing',
+    items: [
+      'AI-assisted development workflows',
+      'OpenAI API',
+      'LLM integrations',
+      'Embeddings',
+      'Retrieval-augmented generation',
+      'Tool calling',
+      'Model Context Protocol',
+      'Agentic workflows',
+    ],
+  },
+  {
+    id: 'tools',
+    name: { en: 'Development Tools', es: 'Herramientas de desarrollo' },
+    description: {
+      en: 'Daily engineering tooling and declarative environments.',
+      es: 'Herramientas de ingeniería diaria y entornos declarativos.',
+    },
+    tier: 'established',
+    items: [
+      'Git',
+      'GitHub',
+      'Unit testing',
+      'Visual Studio Code',
+      'NixOS',
+      'Nix flakes',
+      'Home Manager',
+    ],
+  },
+];

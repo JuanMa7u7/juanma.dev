@@ -7,12 +7,16 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies and build output
 node_modules
 dist
 dist-ssr
-*.local
+build
+.astro
+coverage
+lighthouse-report
 
-# Editor directories and files
+# Editors and OS
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -23,7 +27,10 @@ dist-ssr
 *.sln
 *.sw?
 
+# Environment and local data
 .env
+.env.*
+!.env.example
 .todos/
 .sidecar/
 .sidecar-agent
@@ -32,4 +39,23 @@ dist-ssr
 .sidecar-start.sh
 .sidecar-base
 .td-root
+
+# Tool caches
 .turbo
+.wrangler
+.lighthouseci
+.cache
+*.local
+
+# Non-Bun lockfiles must not be committed
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Test artifacts
+playwright-report
+test-results
+playwright/.cache
+
+# Legacy build leftovers (removed when verified)
+.next

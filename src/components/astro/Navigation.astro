@@ -1,0 +1,72 @@
+---
+import { Menu } from '@lucide/astro';
+import type { Locale } from '../../types/index.ts';
+import { localizePath, isCurrentPath } from '../../i18n/utils.ts';
+import { navItems } from '../../lib/nav.ts';
+import { useTranslations } from '../../i18n/ui.ts';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
+
+const { locale, currentPath } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<header class="sticky top-0 z-50 border-b border-line bg-surface">
+  <div class="site-container flex min-h-16 items-center justify-between gap-4 py-2">
+    <a class="font-display text-lg tracking-wide text-accent" href={localizePath(locale, '/')}>
+      {t('common.brand')}
+    </a>
+
+    <nav class="hidden md:block" aria-label={t('nav.primary')}>
+      <ul class="flex flex-wrap items-center justify-end gap-1">
+        {navItems.map((item) => {
+          const href = localizePath(locale, item.path);
+          const active = isCurrentPath(currentPath, item.path);
+          return (
+            <li>
+              <a class="nav-link" href={href} aria-current={active ? 'page' : undefined}>
+                {t(item.labelKey)}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <LanguageSwitcher locale={locale} currentPath={currentPath} />
+
+      <details class="relative md:hidden">
+        <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 border border-line px-3 font-mono text-sm">
+          <Menu size={18} aria-hidden="true" />
+          <span>{t('common.menu')}</span>
+        </summary>
+        <div class="mobile-nav__panel absolute right-0 top-full mt-2 w-72 p-2">
+          <nav aria-label={t('nav.primary')}>
+            <ul class="grid">
+              {navItems.map((item) => {
+                const href = localizePath(locale, item.path);
+                const active = isCurrentPath(currentPath, item.path);
+                return (
+                  <li>
+                    <a
+                      class="nav-link w-full"
+                      href={href}
+                      aria-current={active ? 'page' : undefined}
+                    >
+                      {t(item.labelKey)}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,16 @@
+:root {
+  --radius: 0px;
+  --border-width: 1px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+  --shadow-panel: 4px 4px 0 rgb(0 0 0 / 35%);
+  --texture-opacity: 0.035;
+  --content-width: 76rem;
+  --prose-width: 46rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --texture-opacity: 0;
+  }
+}

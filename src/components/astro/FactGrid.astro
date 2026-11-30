@@ -1,0 +1,22 @@
+---
+interface Fact {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  facts: Fact[];
+  class?: string;
+}
+
+const { facts, class: className = '' } = Astro.props;
+---
+
+<dl class:list={['grid gap-4 sm:grid-cols-2', className]}>
+  {facts.map((fact) => (
+    <div class="panel p-4">
+      <dt class="fact-list__label">{fact.label}</dt>
+      <dd class="fact-list__value">{fact.value}</dd>
+    </div>
+  ))}
+</dl>

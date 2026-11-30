@@ -1,0 +1,27 @@
+---
+import type { BreadcrumbItem, Locale } from '../../types/index.ts';
+import { useTranslations } from '../../i18n/ui.ts';
+
+interface Props {
+  items: BreadcrumbItem[];
+  locale: Locale;
+}
+
+const { items, locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<nav aria-label={t('nav.breadcrumb')}>
+  <ol class="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted">
+    {items.map((item, index) => (
+      <li class="flex items-center gap-2">
+        {index > 0 && <span aria-hidden="true">/</span>}
+        {item.href ? (
+          <a href={item.href}>{item.label}</a>
+        ) : (
+          <span aria-current="page">{item.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

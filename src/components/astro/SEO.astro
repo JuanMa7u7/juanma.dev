@@ -1,0 +1,38 @@
+---
+import type { BuiltSeo } from '../../lib/seo.ts';
+import type { Locale } from '../../types/index.ts';
+
+interface Props {
+  seo: BuiltSeo;
+  locale: Locale;
+}
+
+const { seo, locale } = Astro.props;
+---
+
+<title>{seo.title}</title>
+<meta name="description" content={seo.description} />
+<link rel="canonical" href={seo.canonical} />
+{Object.entries(seo.alternates).map(([lang, href]) => (
+  <link rel="alternate" hreflang={lang} href={href} />
+))}
+<meta name="robots" content={seo.noindex ? 'noindex, nofollow' : 'index, follow'} />
+<meta name="theme-color" content="#10110F" />
+
+<meta property="og:type" content={seo.type} />
+<meta property="og:site_name" content="Juan Ma" />
+<meta property="og:locale" content={seo.ogLocale} />
+<meta property="og:title" content={seo.title} />
+<meta property="og:description" content={seo.description} />
+<meta property="og:url" content={seo.canonical} />
+{seo.image && <meta property="og:image" content={seo.image} />}
+{seo.image && seo.imageAlt && <meta property="og:image:alt" content={seo.imageAlt} />}
+{seo.image && <meta property="og:image:width" content="1200" />}
+{seo.image && <meta property="og:image:height" content="630" />}
+
+<meta name="twitter:card" content={seo.image ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:title" content={seo.title} />
+<meta name="twitter:description" content={seo.description} />
+{seo.image && <meta name="twitter:image" content={seo.image} />}
+{seo.image && seo.imageAlt && <meta name="twitter:image:alt" content={seo.imageAlt} />}
+<meta name="twitter:locale" content={locale} />

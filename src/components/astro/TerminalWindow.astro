@@ -1,0 +1,19 @@
+---
+interface Props {
+  label?: string;
+  status?: string;
+  class?: string;
+}
+
+const { label, status, class: className = '' } = Astro.props;
+---
+
+<section class:list={['terminal-window', className]}>
+  <header class="terminal-window__header">
+    <span>{label ?? 'TERMINAL'}</span>
+    {status && <span class="text-accent">{status}</span>}
+  </header>
+  <div class="terminal-window__body">
+    <slot />
+  </div>
+</section>
