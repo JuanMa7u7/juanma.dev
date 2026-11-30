@@ -16,7 +16,7 @@ const Education = ({ id, title, ref }) => {
         {
             name: LANGUAGE.messages["education.degree"],
             place: 'Instituto Tecnológico de León',
-            // period: '2016 - 2020',
+            period: '2016 - 2020',
             professionalID: 13583320,
         },
         {
@@ -130,7 +130,7 @@ const Education = ({ id, title, ref }) => {
     );
 }
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(() => ({
     section: {
         maxWidth: '70%',
         minHeight: "100vh",

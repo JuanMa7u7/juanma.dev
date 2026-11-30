@@ -62,7 +62,7 @@ const App = () => {
   )
 }
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(() => ({
   root: {
     backgroundColor: 'var(--main-black)',
     color: 'var(--main-white)'

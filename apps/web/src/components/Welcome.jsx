@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { makeStyles, styled } from "@mui/styles";
+import { makeStyles } from "@mui/styles";
 import { Box, Button, Link, Typography } from '@mui/material';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
@@ -37,12 +37,15 @@ const Welcome = ({ id, title, ref }) => {
                 <Typography variant={isXS ? "h2" : "h1"}>{title[0]}</Typography>
                 <Typography variant={isXS ? "h2" : "h1"}>{title[1]}</Typography>
             </div>
+            <div className={CLASSES.headline}>
+                <Typography variant="h6">{LANGUAGE.messages["welcome.headline"]}</Typography>
+            </div>
             <div className={CLASSES.welcome}>
                 <Typography variant="h6">{LANGUAGE.messages["welcome.content1"]}</Typography>
             </div>
             <div className={CLASSES.contact}>
                 <Typography variant="h7">{LANGUAGE.messages["welcome.content2"]}{" "}</Typography>
-                <Link className={CLASSES.link} href={`mailto:${import.meta.env.VITE_EMAIL}`}>juan@ma.dev</Link>
+                <Link className={CLASSES.link} href={`mailto:${import.meta.env.VITE_EMAIL}`}>{import.meta.env.VITE_EMAIL}</Link>
             </div>
             <div className={CLASSES.buttonContainer}>
                 <Button
@@ -61,7 +64,7 @@ const Welcome = ({ id, title, ref }) => {
     );
 }
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(() => ({
     section: {
         minHeight: "100vh",
         display: 'flex',
@@ -75,6 +78,10 @@ const useStyles = makeStyles((theme) => ({
         '& > h1:first-child, & > h2:first-child': {
             color: 'var(--main-red)',
         },
+    },
+    headline: {
+        paddingBottom: '25px',
+        color: 'var(--main-white)'
     },
     welcome: {
         paddingBottom: '50px'

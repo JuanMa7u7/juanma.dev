@@ -91,7 +91,7 @@ const Sidebar = ({ sectionsVisibility }) => {
     );
 }
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(() => ({
     sidebar: {
         color: 'white',
         position: 'fixed',
