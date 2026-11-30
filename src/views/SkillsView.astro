@@ -1,0 +1,94 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import SectionHeader from '../components/astro/SectionHeader.astro';
+import Breadcrumbs from '../components/astro/Breadcrumbs.astro';
+import Panel from '../components/astro/Panel.astro';
+import TechnologyBadge from '../components/astro/TechnologyBadge.astro';
+import RetroButton from '../components/astro/RetroButton.astro';
+import { buildSeo } from '../lib/seo.ts';
+import { breadcrumbJsonLd, personWebSiteJsonLd } from '../lib/structured.ts';
+import { useTranslations } from '../i18n/ui.ts';
+import { localizePath } from '../i18n/utils.ts';
+import { siteConfig } from '../data/site.ts';
+import { skillCategories } from '../data/skills.ts';
+import type { Locale } from '../types/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const site = Astro.site ?? siteConfig.defaultSiteUrl;
+const currentPath = Astro.url.pathname;
+const breadcrumbs = [{ label: t('nav.home'), href: '/' }, { label: t('nav.skills') }];
+const seo = buildSeo({
+  site,
+  locale,
+  path: '/skills/',
+  title: t('meta.skills.title'),
+  description: t('meta.skills.description'),
+});
+const structuredData = [
+  ...personWebSiteJsonLd(site, locale),
+  breadcrumbJsonLd(site, locale, breadcrumbs),
+];
+const established = skillCategories.filter((category) => category.tier === 'established');
+const developing = skillCategories.filter((category) => category.tier === 'developing');
+---
+
+<PageLayout locale={locale} seo={seo} structuredData={structuredData} currentPath={currentPath}>
+  <Breadcrumbs items={breadcrumbs} locale={locale} />
+
+  <div class="mt-8">
+    <SectionHeader
+      level="h1"
+      index="04 / SKILLS"
+      title={t('skills.title')}
+      description={t('skills.description')}
+    />
+  </div>
+
+  <p class="font-mono text-xs uppercase tracking-wider text-accent">
+    {t('skills.establishedLabel')}
+  </p>
+  <div class="mt-5 grid gap-5 md:grid-cols-2">
+    {established.map((category) => (
+      <Panel class="p-5">
+        <h2 class="text-xl">{category.name[locale]}</h2>
+        <p class="mt-2 text-sm leading-6 text-muted">{category.description[locale]}</p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          {category.items.map((item) => (
+            <TechnologyBadge label={item} />
+          ))}
+        </div>
+      </Panel>
+    ))}
+  </div>
+
+  <p class="mt-12 font-mono text-xs uppercase tracking-wider text-accent-secondary">
+    {t('skills.developingLabel')}
+  </p>
+  <div class="mt-5 grid gap-5 md:grid-cols-2">
+    {developing.map((category) => (
+      <Panel class="border-accent-secondary p-5">
+        <h2 class="text-xl">{category.name[locale]}</h2>
+        <p class="mt-2 text-sm leading-6 text-muted">{category.description[locale]}</p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          {category.items.map((item) => (
+            <TechnologyBadge label={item} />
+          ))}
+        </div>
+      </Panel>
+    ))}
+  </div>
+
+  <div class="mt-10 flex flex-wrap gap-3">
+    <RetroButton href={localizePath(locale, '/ai/')} variant="secondary">
+      {t('nav.ai')}
+    </RetroButton>
+    <RetroButton href={localizePath(locale, '/contact/')} variant="ghost">
+      {t('home.ctaContact')}
+    </RetroButton>
+  </div>
+</PageLayout>

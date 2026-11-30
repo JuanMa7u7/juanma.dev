@@ -1,0 +1,49 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  ariaLabel?: string;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  target?: string;
+  rel?: string;
+  download?: string | boolean | undefined;
+  class?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  ariaLabel,
+  type = 'button',
+  disabled = false,
+  target,
+  rel,
+  download,
+  class: className = '',
+} = Astro.props;
+
+const classes = [
+  'btn',
+  variant === 'secondary' && 'btn--secondary',
+  variant === 'ghost' && 'btn--ghost',
+  className,
+];
+---
+
+{href ? (
+  <a
+    class:list={classes}
+    href={href}
+    aria-label={ariaLabel}
+    target={target}
+    rel={rel}
+    download={download}
+  >
+    <slot />
+  </a>
+) : (
+  <button class:list={classes} type={type} aria-label={ariaLabel} disabled={disabled}>
+    <slot />
+  </button>
+)}

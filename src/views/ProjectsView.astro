@@ -1,0 +1,76 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import SectionHeader from '../components/astro/SectionHeader.astro';
+import Breadcrumbs from '../components/astro/Breadcrumbs.astro';
+import ProjectCard from '../components/astro/ProjectCard.astro';
+import { buildSeo } from '../lib/seo.ts';
+import { breadcrumbJsonLd, personWebSiteJsonLd } from '../lib/structured.ts';
+import { getProjects } from '../lib/content.ts';
+import { useTranslations } from '../i18n/ui.ts';
+import { siteConfig } from '../data/site.ts';
+import type { Locale } from '../types/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const site = Astro.site ?? siteConfig.defaultSiteUrl;
+const currentPath = Astro.url.pathname;
+const breadcrumbs = [{ label: t('nav.home'), href: '/' }, { label: t('nav.projects') }];
+const seo = buildSeo({
+  site,
+  locale,
+  path: '/projects/',
+  title: t('meta.projects.title'),
+  description: t('meta.projects.description'),
+});
+const structuredData = [
+  ...personWebSiteJsonLd(site, locale),
+  breadcrumbJsonLd(site, locale, breadcrumbs),
+];
+const projects = await getProjects(locale);
+const professional = projects.filter((project) => project.data.category === 'professional');
+const personal = projects.filter((project) => project.data.category === 'personal');
+---
+
+<PageLayout locale={locale} seo={seo} structuredData={structuredData} currentPath={currentPath}>
+  <Breadcrumbs items={breadcrumbs} locale={locale} />
+
+  <div class="mt-8">
+    <SectionHeader
+      level="h1"
+      index="03 / PROJECTS"
+      title={t('projects.title')}
+      description={t('projects.description')}
+    />
+  </div>
+
+  <section aria-labelledby="professional-projects">
+    <h2 id="professional-projects" class="font-mono text-sm uppercase tracking-wider text-accent">
+      {t('projects.professional')}
+    </h2>
+    <div class="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      {professional.map((entry) => (
+        <ProjectCard entry={entry} locale={locale} />
+      ))}
+    </div>
+    {professional.length === 0 && <p class="mt-5 text-muted">{t('projects.empty')}</p>}
+  </section>
+
+  <section class="mt-14" aria-labelledby="personal-projects">
+    <h2
+      id="personal-projects"
+      class="font-mono text-sm uppercase tracking-wider text-accent-secondary"
+    >
+      {t('projects.personal')}
+    </h2>
+    <div class="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      {personal.map((entry) => (
+        <ProjectCard entry={entry} locale={locale} />
+      ))}
+    </div>
+    {personal.length === 0 && <p class="mt-5 text-muted">{t('projects.empty')}</p>}
+  </section>
+</PageLayout>

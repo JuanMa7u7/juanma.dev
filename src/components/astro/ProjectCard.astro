@@ -1,0 +1,71 @@
+---
+import { CodeXml, ExternalLink } from '@lucide/astro';
+import type { Locale } from '../../types/index.ts';
+import { localizePath } from '../../i18n/utils.ts';
+import { useTranslations } from '../../i18n/ui.ts';
+import type { ProjectEntry } from '../../lib/content.ts';
+import TechnologyBadge from './TechnologyBadge.astro';
+import RetroButton from './RetroButton.astro';
+
+interface Props {
+  entry: ProjectEntry;
+  locale: Locale;
+}
+
+const { entry, locale } = Astro.props;
+const project = entry.data;
+const t = useTranslations(locale);
+const href = localizePath(locale, `/projects/${project.slug}/`);
+const categoryKey =
+  project.category === 'professional' ? 'projects.professional' : 'projects.personal';
+---
+
+<article class="panel flex h-full flex-col">
+  <div class="project-cover" data-category={project.category} aria-hidden="true">
+    {project.title}
+  </div>
+  <div class="flex flex-1 flex-col gap-4 p-5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <span class="font-mono text-xs uppercase tracking-wider text-accent">{t(categoryKey)}</span>
+      {project.featured && (
+        <span class="font-mono text-xs uppercase tracking-wider text-accent-secondary">
+          ★ {t('common.featured')}
+        </span>
+      )}
+    </div>
+
+    <h3 class="text-2xl">
+      <a href={href}>{project.title}</a>
+    </h3>
+
+    <p class="text-sm leading-6 text-muted">{project.description}</p>
+
+    <div class="flex flex-wrap gap-2">
+      {project.technologies.slice(0, 6).map((technology) => (
+        <TechnologyBadge label={technology} />
+      ))}
+    </div>
+
+    {project.confidential && (
+      <p class="font-mono text-xs leading-5 text-accent-secondary">{t('common.confidential')}</p>
+    )}
+
+    <div class="mt-auto flex flex-wrap gap-3 pt-2">
+      <RetroButton href={href} variant="secondary">
+        {t('common.view')}
+      </RetroButton>
+      {project.demoUrl && (
+        <a class="nav-link" href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+          <ExternalLink size={16} aria-hidden="true" />
+          <span>{t('project.demo')}</span>
+        </a>
+      )}
+      {project.repositoryUrl && (
+        <a class="nav-link" href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">
+          <CodeXml size={16} aria-hidden="true" />
+          <span>{t('project.repository')}</span>
+        </a>
+      )}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,104 @@
+---
+import { GraduationCap } from '@lucide/astro';
+import PageLayout from '../layouts/PageLayout.astro';
+import SectionHeader from '../components/astro/SectionHeader.astro';
+import Breadcrumbs from '../components/astro/Breadcrumbs.astro';
+import Panel from '../components/astro/Panel.astro';
+import FactGrid from '../components/astro/FactGrid.astro';
+import RetroButton from '../components/astro/RetroButton.astro';
+import { buildSeo } from '../lib/seo.ts';
+import { breadcrumbJsonLd, personWebSiteJsonLd } from '../lib/structured.ts';
+import { useTranslations } from '../i18n/ui.ts';
+import { localizePath } from '../i18n/utils.ts';
+import { siteConfig } from '../data/site.ts';
+import { education } from '../data/education.ts';
+import { profile } from '../data/profile.ts';
+import type { Locale } from '../types/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const site = Astro.site ?? siteConfig.defaultSiteUrl;
+const currentPath = Astro.url.pathname;
+const breadcrumbs = [{ label: t('nav.home'), href: '/' }, { label: t('nav.education') }];
+const seo = buildSeo({
+  site,
+  locale,
+  path: '/education/',
+  title: t('meta.education.title'),
+  description: t('meta.education.description'),
+  type: 'profile',
+});
+const structuredData = [
+  ...personWebSiteJsonLd(site, locale),
+  breadcrumbJsonLd(site, locale, breadcrumbs),
+];
+---
+
+<PageLayout locale={locale} seo={seo} structuredData={structuredData} currentPath={currentPath}>
+  <Breadcrumbs items={breadcrumbs} locale={locale} />
+
+  <div class="mt-8">
+    <SectionHeader
+      level="h1"
+      index="06 / EDUCATION"
+      title={t('education.title')}
+      description={t('education.description')}
+    />
+  </div>
+
+  <Panel class="p-6">
+    <div class="flex items-start gap-4">
+      <GraduationCap size={28} class="mt-1 shrink-0 text-accent" aria-hidden="true" />
+      <div>
+        <h2 class="text-2xl">{education.degree[locale]}</h2>
+        <p class="mt-2 text-muted">{education.institution}</p>
+      </div>
+    </div>
+    <FactGrid
+      class="mt-6"
+      facts={[
+        { label: t('common.period'), value: education.period },
+        { label: t('common.languages'), value: profile.languages[locale] },
+      ]}
+    />
+  </Panel>
+
+  <section class="mt-12" aria-labelledby="certificates-heading">
+    <h2 id="certificates-heading" class="font-mono text-sm uppercase tracking-wider text-accent">
+      {t('education.certificates')}
+    </h2>
+    <ul class="mt-5 grid gap-3 md:grid-cols-2">
+      {education.certificates.map((certificate) => (
+        <li class="panel flex items-center justify-between gap-4 p-4">
+          <div>
+            <p class="text-sm">{certificate.title}</p>
+            <p class="mt-1 font-mono text-xs uppercase tracking-wider text-muted">
+              {certificate.provider}
+            </p>
+          </div>
+          <a
+            class="nav-link shrink-0"
+            href={certificate.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t('education.certificate')}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="mt-10 flex flex-wrap gap-3">
+    <RetroButton href={localizePath(locale, '/resume/')} variant="secondary">
+      {t('nav.resume')}
+    </RetroButton>
+    <RetroButton href={localizePath(locale, '/contact/')} variant="ghost">
+      {t('home.ctaContact')}
+    </RetroButton>
+  </div>
+</PageLayout>

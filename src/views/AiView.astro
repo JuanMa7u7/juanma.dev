@@ -1,0 +1,89 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import SectionHeader from '../components/astro/SectionHeader.astro';
+import Breadcrumbs from '../components/astro/Breadcrumbs.astro';
+import Panel from '../components/astro/Panel.astro';
+import TechnologyBadge from '../components/astro/TechnologyBadge.astro';
+import RetroButton from '../components/astro/RetroButton.astro';
+import { buildSeo } from '../lib/seo.ts';
+import { breadcrumbJsonLd, personWebSiteJsonLd } from '../lib/structured.ts';
+import { useTranslations } from '../i18n/ui.ts';
+import { localizePath } from '../i18n/utils.ts';
+import { siteConfig } from '../data/site.ts';
+import { aiTiers } from '../data/ai.ts';
+import type { Locale } from '../types/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const site = Astro.site ?? siteConfig.defaultSiteUrl;
+const currentPath = Astro.url.pathname;
+const breadcrumbs = [{ label: t('nav.home'), href: '/' }, { label: t('nav.ai') }];
+const seo = buildSeo({
+  site,
+  locale,
+  path: '/ai/',
+  title: t('meta.ai.title'),
+  description: t('meta.ai.description'),
+});
+const structuredData = [
+  ...personWebSiteJsonLd(site, locale),
+  breadcrumbJsonLd(site, locale, breadcrumbs),
+];
+---
+
+<PageLayout locale={locale} seo={seo} structuredData={structuredData} currentPath={currentPath}>
+  <Breadcrumbs items={breadcrumbs} locale={locale} />
+
+  <div class="mt-8">
+    <SectionHeader
+      level="h1"
+      index="05 / AI ENGINEERING"
+      title={t('ai.title')}
+      description={t('ai.description')}
+    />
+  </div>
+
+  <Panel class="border-accent-secondary p-6">
+    <p class="font-mono text-xs uppercase tracking-wider text-accent-secondary">
+      {t('common.exploring')}
+    </p>
+    <p class="mt-3 leading-7 text-muted">{t('ai.note')}</p>
+  </Panel>
+
+  <div class="mt-8 grid gap-5 lg:grid-cols-3">
+    {aiTiers.map((tier, index) => (
+      <Panel class="flex flex-col p-6" raised={index === 1}>
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">
+          {index + 1} /{' '}
+          {tier.id === 'established'
+            ? t('common.established')
+            : index === 1
+              ? t('common.current')
+              : t('common.exploring')}
+        </p>
+        <h2 class="mt-3 text-2xl">{tier.title[locale]}</h2>
+        <p class="mt-3 text-sm leading-6 text-muted">{tier.description[locale]}</p>
+        <ul class="mt-5 grid gap-2">
+          {tier.items.map((item) => (
+            <li>
+              <TechnologyBadge label={item} />
+            </li>
+          ))}
+        </ul>
+      </Panel>
+    ))}
+  </div>
+
+  <div class="mt-10 flex flex-wrap gap-3">
+    <RetroButton href={localizePath(locale, '/skills/')} variant="secondary">
+      {t('nav.skills')}
+    </RetroButton>
+    <RetroButton href={localizePath(locale, '/projects/')} variant="ghost">
+      {t('home.ctaProjects')}
+    </RetroButton>
+  </div>
+</PageLayout>

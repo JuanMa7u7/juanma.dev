@@ -1,0 +1,21 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import type { BuiltSeo } from '../lib/seo.ts';
+import type { Locale, StructuredData } from '../types/index.ts';
+
+interface Props {
+  locale: Locale;
+  seo: BuiltSeo;
+  structuredData?: StructuredData | StructuredData[] | undefined;
+  currentPath?: string | undefined;
+  class?: string;
+}
+
+const { locale, seo, structuredData, currentPath, class: className = '' } = Astro.props;
+---
+
+<BaseLayout locale={locale} seo={seo} structuredData={structuredData} currentPath={currentPath}>
+  <main id="main-content" class:list={['site-container py-12 md:py-20', className]}>
+    <slot />
+  </main>
+</BaseLayout>

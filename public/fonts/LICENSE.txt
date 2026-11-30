@@ -1,0 +1,8 @@
+IBM DOS VGA 9x16
+Copyright AbdulRahmanSidahmed 2023
+"DOS VGA 9x16" by "Marty Seefeldt" (https://fontstruct.com/fontstructors/show/76386/martyisnothere)
+Creative Commons CC0 1.0 Universal Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The original TTF is preserved in src/assets/fonts/. The WOFF2 file in this
+directory is a Latin subset generated from that CC0 source font.

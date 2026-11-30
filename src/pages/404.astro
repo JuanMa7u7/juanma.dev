@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RetroButton from '../components/astro/RetroButton.astro';
+import LanguageSwitcher from '../components/astro/LanguageSwitcher.astro';
+import { absoluteUrl, type BuiltSeo } from '../lib/seo.ts';
+import { localeOg } from '../i18n/config.ts';
+import { useTranslations } from '../i18n/ui.ts';
+import { localizePath } from '../i18n/utils.ts';
+import { siteConfig } from '../data/site.ts';
+import type { Locale } from '../types/index.ts';
+
+const locale: Locale = 'en';
+const t = useTranslations(locale);
+const site = Astro.site ?? siteConfig.defaultSiteUrl;
+const seo: BuiltSeo = {
+  title: t('meta.notFound.title'),
+  description: t('meta.notFound.description'),
+  canonical: absoluteUrl(site, '/404.html'),
+  alternates: {},
+  type: 'website',
+  noindex: true,
+  ogLocale: localeOg[locale],
+};
+---
+
+<BaseLayout locale={locale} seo={seo} currentPath="/404.html">
+  <main id="main-content" class="site-container flex min-h-[60vh] flex-col justify-center py-20">
+    <p class="font-mono text-sm uppercase tracking-widest text-accent">{t('notFound.code')}</p>
+    <h1 class="mt-4 text-5xl md:text-7xl">{t('notFound.title')}</h1>
+    <p class="mt-5 max-w-xl text-lg text-muted">{t('notFound.text')}</p>
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <RetroButton href={localizePath(locale, '/')}>{t('notFound.home')}</RetroButton>
+      <RetroButton href={localizePath(locale, '/projects/')} variant="secondary">
+        {t('notFound.projects')}
+      </RetroButton>
+      <LanguageSwitcher locale={locale} currentPath="/404.html" />
+    </div>
+  </main>
+</BaseLayout>

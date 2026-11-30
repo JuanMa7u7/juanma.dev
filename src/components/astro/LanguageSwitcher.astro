@@ -1,0 +1,42 @@
+---
+import type { Locale } from '../../types/index.ts';
+import { localeLabels } from '../../i18n/config.ts';
+import { switchLocalePath } from '../../i18n/utils.ts';
+import { useTranslations } from '../../i18n/ui.ts';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
+
+const { locale, currentPath } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<nav class="flex items-center gap-1" aria-label={t('common.languageSwitch')}>
+  <span class="sr-only">{t('common.languageSwitchTo')}</span>
+  {(Object.keys(localeLabels) as Locale[]).map((target) => (
+    <a
+      class="nav-link min-h-9 px-2"
+      href={switchLocalePath(currentPath, target)}
+      hreflang={target}
+      lang={target}
+      data-locale={target}
+      aria-current={locale === target ? 'true' : undefined}
+    >
+      {localeLabels[target]}
+    </a>
+  ))}
+</nav>
+
+<script>
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement | null;
+    const link = target?.closest('a[data-locale]');
+    if (!link) return;
+    const locale = link.getAttribute('data-locale');
+    if (locale === 'en' || locale === 'es') {
+      localStorage.setItem('locale', locale);
+    }
+  });
+</script>

@@ -1,0 +1,12 @@
+---
+interface Props {
+  raised?: boolean;
+  class?: string;
+}
+
+const { raised = false, class: className = '' } = Astro.props;
+---
+
+<div class:list={['panel', raised && 'panel--raised', className]}>
+  <slot />
+</div>

@@ -1,6 +1,6 @@
 # Juan Manuel Lafuente Araiza
 
-León, Guanajuato, Mexico | +52 477 121 0752 | [jmlafuente97@gmail.com](mailto:jmlafuente97@gmail.com) | [LinkedIn](https://linkedin.com/in/juan-manuel-lafuente-araiza) | [GitHub](https://github.com/JuanMa7u7) | [Portfolio](https://juanmadev.vercel.app)
+León, Guanajuato, Mexico | [jmlafuente97@gmail.com](mailto:jmlafuente97@gmail.com) | [LinkedIn](https://linkedin.com/in/juan-manuel-lafuente-araiza) | [GitHub](https://github.com/JuanMa7u7) | [Portfolio](https://juanmadev.vercel.app)
 
 ## Professional Headline
 

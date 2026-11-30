@@ -1,0 +1,32 @@
+---
+title: 'NixOS Infrastructure'
+description: 'Personal multi-host NixOS configuration with shared system modules, Home Manager, Hyprland desktops, libvirt virtualization, and declarative OCI services.'
+slug: nixos-infrastructure
+locale: en
+translationKey: nixos-infrastructure
+role: 'Personal project'
+period: 'Ongoing'
+category: personal
+technologies:
+  - NixOS
+  - Nix flakes
+  - Home Manager
+  - Hyprland
+  - libvirt
+  - Docker
+featured: true
+order: 1
+confidential: false
+problem: 'I wanted a reproducible, declarative way to manage multiple personal hosts and their services.'
+solution: 'I designed and maintain a multi-host NixOS flake with shared modules and Home Manager, covering desktops, virtualization, and declarative container services.'
+architecture:
+  - Multi-host NixOS flake with shared system modules
+  - Home Manager for user-level configuration
+  - libvirt virtualization with VFIO GPU passthrough
+  - Declarative OCI container services
+outcomes:
+  - 'Maintains a reproducible declarative infrastructure across multiple hosts.'
+repositoryUrl: 'https://github.com/JuanMa7u7/nixos'
+---
+
+The repository documents host definitions, shared modules, desktop configuration, virtualization setup, and declarative container services.

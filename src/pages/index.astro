@@ -1,0 +1,51 @@
+---
+import { absoluteUrl } from '../lib/seo.ts';
+import { siteConfig } from '../data/site.ts';
+
+const site = Astro.site ?? siteConfig.defaultSiteUrl;
+const englishUrl = absoluteUrl(site, '/en/');
+const spanishUrl = absoluteUrl(site, '/es/');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content="0;url=/en/" />
+    <link rel="canonical" href={englishUrl} />
+    <link rel="alternate" hreflang="en" href={englishUrl} />
+    <link rel="alternate" hreflang="es" href={spanishUrl} />
+    <link rel="alternate" hreflang="x-default" href={englishUrl} />
+    <meta name="robots" content="noindex" />
+    <title>Juan Ma — Full Stack Engineer</title>
+    <script is:inline>
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem('locale');
+        } catch (error) {
+          stored = null;
+        }
+        var language = '';
+        try {
+          language = (navigator.language || '').toLowerCase();
+        } catch (error) {
+          language = '';
+        }
+        var target = stored === 'es' || (!stored && language.indexOf('es') === 0) ? '/es/' : '/en/';
+        try {
+          localStorage.setItem('locale', target.slice(1, 3));
+        } catch (error) {
+          // Storage may be unavailable; the redirect still works.
+        }
+        window.location.replace(target);
+      })();
+    </script>
+  </head>
+  <body>
+    <p>
+      <a href="/en/">English</a> · <a href="/es/">Español</a>
+    </p>
+  </body>
+</html>

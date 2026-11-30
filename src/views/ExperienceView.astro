@@ -1,0 +1,58 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import SectionHeader from '../components/astro/SectionHeader.astro';
+import Breadcrumbs from '../components/astro/Breadcrumbs.astro';
+import Timeline from '../components/astro/Timeline.astro';
+import RetroButton from '../components/astro/RetroButton.astro';
+import { buildSeo } from '../lib/seo.ts';
+import { breadcrumbJsonLd, personWebSiteJsonLd } from '../lib/structured.ts';
+import { useTranslations } from '../i18n/ui.ts';
+import { localizePath } from '../i18n/utils.ts';
+import { siteConfig } from '../data/site.ts';
+import { experiences } from '../data/experience.ts';
+import type { Locale } from '../types/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const site = Astro.site ?? siteConfig.defaultSiteUrl;
+const currentPath = Astro.url.pathname;
+const breadcrumbs = [{ label: t('nav.home'), href: '/' }, { label: t('nav.experience') }];
+const seo = buildSeo({
+  site,
+  locale,
+  path: '/experience/',
+  title: t('meta.experience.title'),
+  description: t('meta.experience.description'),
+  type: 'profile',
+});
+const structuredData = [
+  ...personWebSiteJsonLd(site, locale),
+  breadcrumbJsonLd(site, locale, breadcrumbs),
+];
+---
+
+<PageLayout locale={locale} seo={seo} structuredData={structuredData} currentPath={currentPath}>
+  <Breadcrumbs items={breadcrumbs} locale={locale} />
+
+  <div class="mt-8">
+    <SectionHeader
+      level="h1"
+      index="02 / EXPERIENCE"
+      title={t('experience.title')}
+      description={t('experience.description')}
+    />
+  </div>
+
+  <Timeline experiences={experiences} locale={locale} />
+
+  <div class="mt-10 flex flex-wrap gap-3">
+    <RetroButton href={localizePath(locale, '/projects/')}>{t('home.ctaProjects')}</RetroButton>
+    <RetroButton href={localizePath(locale, '/skills/')} variant="secondary">
+      {t('nav.skills')}
+    </RetroButton>
+  </div>
+</PageLayout>

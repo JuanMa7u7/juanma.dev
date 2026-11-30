@@ -1,0 +1,106 @@
+---
+import { Download, Mail } from '@lucide/astro';
+import PageLayout from '../layouts/PageLayout.astro';
+import SectionHeader from '../components/astro/SectionHeader.astro';
+import Breadcrumbs from '../components/astro/Breadcrumbs.astro';
+import Panel from '../components/astro/Panel.astro';
+import RetroButton from '../components/astro/RetroButton.astro';
+import { buildSeo } from '../lib/seo.ts';
+import { breadcrumbJsonLd, profilePageJsonLd } from '../lib/structured.ts';
+import { useTranslations } from '../i18n/ui.ts';
+import { localizePath } from '../i18n/utils.ts';
+import { siteConfig } from '../data/site.ts';
+import { profile } from '../data/profile.ts';
+import { skillCategories } from '../data/skills.ts';
+import type { Locale } from '../types/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const otherLocale: Locale = locale === 'en' ? 'es' : 'en';
+const resumeUrl = siteConfig.resumeUrls[locale];
+const resumeFileName = resumeUrl.split('/').pop() ?? resumeUrl;
+const site = Astro.site ?? siteConfig.defaultSiteUrl;
+const currentPath = Astro.url.pathname;
+const breadcrumbs = [{ label: t('nav.home'), href: '/' }, { label: t('nav.resume') }];
+const seo = buildSeo({
+  site,
+  locale,
+  path: '/resume/',
+  title: t('meta.resume.title'),
+  description: t('meta.resume.description'),
+  type: 'profile',
+});
+const structuredData = [
+  ...profilePageJsonLd(site, locale),
+  breadcrumbJsonLd(site, locale, breadcrumbs),
+];
+const coreSkills = skillCategories
+  .filter((category) => ['frontend', 'backend', 'databases', 'cloud'].includes(category.id))
+  .flatMap((category) => category.items)
+  .slice(0, 12);
+---
+
+<PageLayout locale={locale} seo={seo} structuredData={structuredData} currentPath={currentPath}>
+  <Breadcrumbs items={breadcrumbs} locale={locale} />
+
+  <div class="mt-8">
+    <SectionHeader
+      level="h1"
+      index="07 / RESUME"
+      title={t('resume.title')}
+      description={t('resume.description')}
+    />
+  </div>
+
+  <div class="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+    <Panel class="p-6">
+      <p class="font-mono text-xs uppercase tracking-wider text-accent">{siteConfig.role}</p>
+      <p class="mt-4 text-lg leading-8">{profile.summary[locale]}</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <RetroButton href={resumeUrl} download={resumeFileName}>
+          <Download size={18} aria-hidden="true" />
+          {t('resume.download')}
+        </RetroButton>
+        <RetroButton
+          href={siteConfig.resumeUrls[otherLocale]}
+          variant="secondary"
+          download={siteConfig.resumeUrls[otherLocale].split('/').pop()}
+        >
+          {t('resume.otherLanguage')}
+        </RetroButton>
+        <RetroButton href={localizePath(locale, '/contact/')} variant="ghost">
+          <Mail size={18} aria-hidden="true" />
+          {t('home.ctaContact')}
+        </RetroButton>
+      </div>
+      <p class="mt-6 text-sm text-muted">{t('resume.source')}</p>
+    </Panel>
+
+    <Panel class="p-6">
+      <p class="font-mono text-xs uppercase tracking-wider text-accent">{t('home.techTitle')}</p>
+      <ul class="mt-4 grid gap-2 text-sm text-muted">
+        {coreSkills.map((skill) => (
+          <li class="flex gap-3">
+            <span class="text-accent" aria-hidden="true">
+              ›
+            </span>
+            {skill}
+          </li>
+        ))}
+      </ul>
+    </Panel>
+  </div>
+
+  <Panel class="mt-6 p-6">
+    <p class="text-muted">{t('resume.contactCta')}</p>
+    <div class="mt-4 flex flex-wrap gap-3">
+      <RetroButton href={`mailto:${siteConfig.email}`} variant="secondary">
+        {siteConfig.email}
+      </RetroButton>
+    </div>
+  </Panel>
+</PageLayout>
