@@ -18,7 +18,10 @@ src/
 ├── styles/              tokens, fonts, global CSS
 ├── assets/              optimized images
 └── types/               shared types
+cv/                      CV source Markdown (en/es)
+scripts/                 CV PDF generator, asset generator, preview smoke test
 public/
+├── cv/                  generated CV PDFs (EN/ES)
 ├── fonts/               self-hosted DOS WOFF2 + license
 ├── og/                  static OG image
 ├── favicon.svg, apple-touch-icon.png
@@ -53,7 +56,8 @@ Astro i18n uses `prefixDefaultLocale: true` with locales `en` and `es`. Route fi
 
 ### Separation of concerns
 
-- `src/data/site.ts`: global configuration, contact/social URLs, resume URL, availability.
+- `src/data/site.ts`: global configuration, contact/social URLs, localized resume PDF URLs, availability.
+- `cv/CV.md` and `cv/CV.es.md`: English and Spanish CV sources, rendered to `public/cv/*.pdf` by `scripts/generate-cv.mjs` (`bun run cv:build`).
 - `src/data/profile.ts`: professional positioning, summary, languages.
 - `src/data/experience.ts`: verified employment history and localized bullets.
 - `src/data/skills.ts`: skill categories with evidence tier (`established` or `developing`).

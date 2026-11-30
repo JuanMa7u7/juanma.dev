@@ -42,8 +42,18 @@ describe('public data privacy', () => {
     expect(json).not.toContain('VITE_WA_PHONE');
   });
 
-  it('keeps the resume link external and explicit', () => {
-    expect(siteConfig.resumeUrl).toContain('drive.google.com');
+  it('serves the CV PDFs locally for both locales', async () => {
+    expect(Object.keys(siteConfig.resumeUrls).sort()).toEqual(['en', 'es']);
+
+    for (const locale of ['en', 'es'] as const) {
+      const url = siteConfig.resumeUrls[locale];
+      expect(url, locale).toMatch(/^\/cv\/.+\.pdf$/);
+
+      const file = path.join(process.cwd(), 'public', url.replace(/^\//, ''));
+      const pdf = await readFile(file);
+      expect(pdf.subarray(0, 4).toString('ascii'), locale).toBe('%PDF');
+      expect(pdf.length, locale).toBeGreaterThan(10_000);
+    }
   });
 });
 

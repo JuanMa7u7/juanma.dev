@@ -57,7 +57,8 @@ Run before and after any production deployment:
 - [ ] `bun run test:e2e` passes (34 tests, including axe scans).
 - [ ] `bun run deploy:dry-run` reports the expected asset set.
 - [ ] `PUBLIC_SITE_URL` matches the intended canonical host.
-- [ ] External links (resume Drive URL, LinkedIn, GitHub, project demos) return 200.
+- [ ] External links (LinkedIn, GitHub, project demos) return 200.
+- [ ] CV PDF downloads (`/cv/*.pdf`) resolve from the production origin.
 - [ ] Privacy review (`docs/PRIVACY_REVIEW.md`) has no open critical items.
 - [ ] No deferred features were added without approval.
 
@@ -71,7 +72,7 @@ Run before and after any production deployment:
 - [ ] `Content-Security-Policy` and `X-Content-Type-Options` headers present.
 - [ ] `/_astro/*` and `/fonts/*` return immutable cache headers.
 - [ ] Open Graph image loads and has 1200×630 dimensions.
-- [ ] Resume, LinkedIn, GitHub, and project links work from the production origin.
+- [ ] CV PDF downloads, LinkedIn, GitHub, and project links work from the production origin.
 - [ ] Mobile viewport (320px) has no horizontal overflow.
 - [ ] Language switcher preserves the current page path.
 

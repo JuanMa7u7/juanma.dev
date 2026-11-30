@@ -20,7 +20,7 @@
 | TD-16 | Consolidated GasoHub case study | Separate Super Admin page | Overlap was high; separate page added little information | One case study with Super Admin subsection |
 | TD-17 | Commercial cases stay high-level | Detailed architecture case studies | Confidentiality and publication review not established | Confidentiality notes; missing fields omitted |
 | TD-18 | No phone/WhatsApp/professional ID on site | Preserve all legacy contact fields | Privacy review feedback | Public contact is email, LinkedIn, GitHub, location |
-| TD-19 | Keep external Google Drive CV | Generate PDFs, host local files | User decision; Spanish CV unavailable | Resume page links externally; Spanish CV TODO |
+| TD-19 | Generate CV PDFs and host them locally | Keep external Google Drive CV | User decision: bilingual PDFs replace the Drive link | Resume/contact pages link to `/cv/*.pdf` per locale; `cv:build` regenerates them |
 | TD-20 | Temporary canonical `https://juanmadev.vercel.app` | Assume `juanma.dev`, placeholder domain | `juanma.dev` ownership unresolved; Vercel URL verified | `PUBLIC_SITE_URL` override and cutover checklist documented |
 | TD-21 | Cloudflare Workers static assets | Pages, SSR adapter, Vercel | User requirement; no backend | `wrangler.jsonc` serves `dist/`; no adapter |
 | TD-22 | Explicit Node invocation in scripts | `bun run` shebang inference | User requires runtime validation clarity | Scripts call `node ./node_modules/.bin/...`; `bun --bun` only for smoke test |
@@ -33,12 +33,12 @@
 | TD-29 | Production smoke-test checklist | Assume preview = production | User constraint | Checklist documented and executed before any production deploy |
 | TD-30 | Custom sitemap endpoint (`src/pages/sitemap.xml.ts`) | `@astrojs/sitemap` i18n option | Integration assumes unprefixed default-locale URLs, conflicting with `/en/` prefixing and producing wrong alternates | Correct localized alternates; one small endpoint instead of an integration |
 | TD-31 | `@lucide/astro` 1.84 | `lucide-astro` 0.556 (deprecated), brand icons | Official current package; brand icons removed upstream | Text labels + generic UI icons only |
+| TD-32 | Playwright Chromium + `marked` for CV PDFs | Pandoc/LaTeX, wkhtmltopdf, `@react-pdf/renderer` | Playwright already used for E2E; no new system dependencies; full control over A4 layout | `scripts/generate-cv.mjs` renders embedded-font HTML to `public/cv/*.pdf` |
 
 ## Deferred technical decisions
 
 - React hydration and command palette design.
 - Theme switcher and CRT toggle implementation.
 - Notes collection, MDX editorial components, RSS.
-- Spanish CV generation pipeline.
 - AI project content model when real projects exist.
 - TypeScript 7 upgrade.

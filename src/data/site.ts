@@ -8,7 +8,10 @@ export const siteConfig = {
   email: 'jmlafuente97@gmail.com',
   linkedin: 'https://www.linkedin.com/in/juan-manuel-lafuente-araiza',
   github: 'https://github.com/JuanMa7u7',
-  resumeUrl: 'https://drive.google.com/file/d/1e7zAk1hJ6ARfFZHr9AYyPiCN1Z2lfEOs/view?usp=sharing',
+  resumeUrls: {
+    en: '/cv/juan-manuel-lafuente-araiza-cv-en.pdf',
+    es: '/cv/juan-manuel-lafuente-araiza-cv-es.pdf',
+  } satisfies Localized<string>,
   defaultSiteUrl: 'https://juanmadev.vercel.app',
   availability: {
     en: 'Open to fully remote, international opportunities',

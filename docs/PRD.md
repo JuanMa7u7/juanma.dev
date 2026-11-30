@@ -77,8 +77,9 @@ Deferred items are documented in `docs/ROADMAP.md` and must not be added without
 
 ### FR-08 — Resume
 
-- Resume page summarizes the CV and links to the existing Google Drive file.
-- Spanish CV is labeled pending until a real Spanish file exists.
+- Resume page summarizes the CV and links to a locally hosted PDF generated from `cv/CV.md`.
+- The Spanish resume page links to a Spanish PDF generated from `cv/CV.es.md`.
+- Each resume page also offers the other language version.
 
 ### FR-09 — Contact
 
@@ -129,7 +130,7 @@ Deferred items are documented in `docs/ROADMAP.md` and must not be added without
 11. AI page separates the three evidence tiers and makes no unsupported production claims.
 12. No Notes/RSS/command-palette/CRT-toggle implementation ships in MVP.
 13. No hydrated framework component ships; React runtime is absent from the client bundle.
-14. Resume link works; Spanish CV is documented as pending.
+14. Resume link works; both English and Spanish CV PDFs are served locally and linked per locale.
 15. No horizontal overflow; mobile nav and language switcher work by keyboard.
 16. Axe reports no critical/serious violations on key pages.
 17. Reduced-motion users get no decorative motion.

@@ -5,6 +5,8 @@ Branch: `refactor`
 Commit: `621c5a9`
 Status: audit complete; no application source files modified before the rebuild.
 
+> **Superseded (2026-11-30):** entries in this audit describing a Google Drive-only CV and a missing Spanish CV no longer hold. Both CVs are now generated from `cv/CV.md` and `cv/CV.es.md`, hosted as PDFs under `/cv/`, and linked per locale from the resume and contact pages. Findings below are kept as the original point-in-time record.
+
 ## 1. Repository structure
 
 Observed tracked files (47 total):

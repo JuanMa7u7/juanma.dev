@@ -39,8 +39,8 @@ This file records missing or unresolved content. Nothing here is invented or sil
 
 ## Resume
 
-- [ ] Spanish CV PDF or link does not exist. Resume page links to the English Google Drive CV and labels Spanish as pending.
-- [ ] Decide whether to generate a Spanish CV later.
+- [x] English and Spanish CV PDFs are generated from `cv/CV.md` and `cv/CV.es.md` and hosted locally under `/cv/`.
+- [ ] Review the Spanish wording in `cv/CV.es.md` with the user before publishing.
 
 ## AI Engineering
 
@@ -61,7 +61,7 @@ This file records missing or unresolved content. Nothing here is invented or sil
 ## Site and domain
 
 - [ ] `juanma.dev` ownership/DNS unresolved; canonical is `https://juanmadev.vercel.app` via `PUBLIC_SITE_URL`.
-- [ ] Spanish CV and AI projects remain TODOs.
+- [ ] AI projects remain a TODO.
 
 ## Publication approvals
 

@@ -89,7 +89,8 @@ Completed2026-11-30 against the built site and the real Cloudflare preview:
 - [x] No unauthorized logos or screenshots published; commercial images archived under `src/assets/images/legacy/` and not referenced.
 - [x] External links open safely and were verified (200 on 2026-11-30).
 - [x] Structured data contains only verified public information (unit-tested: no phone/ID).
-- [x] Resume link and labels are honest (English Google Drive CV; Spanish CV marked pending).
+- [x] Resume links are honest (locally hosted English and Spanish CV PDFs; no external Drive dependency).
+- [x] CV PDFs contain only already-public contact data (email, LinkedIn, GitHub, portfolio) and no phone/ID.
 - [x] AI claims match evidence tiers (three-tier page; no production AI claims).
 
 ## 6. Residual risks

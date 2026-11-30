@@ -121,10 +121,9 @@ const githubLabel = siteConfig.github.replace(/^https?:\/\/(www\.)?github\.com\/
         <p class="mt-3 text-sm text-muted">{t('resume.source')}</p>
         <div class="mt-4 flex flex-wrap gap-3">
           <RetroButton
-            href={siteConfig.resumeUrl}
+            href={siteConfig.resumeUrls[locale]}
             variant="secondary"
-            target="_blank"
-            rel="noopener noreferrer"
+            download={siteConfig.resumeUrls[locale].split('/').pop()}
           >
             {t('resume.download')}
           </RetroButton>

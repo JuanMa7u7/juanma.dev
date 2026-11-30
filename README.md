@@ -40,6 +40,7 @@ All scripts are invoked through Bun, but **Node 26 executes the actual CLIs** ex
 | `bun run build` / `build:node`    | Node 26           | Primary production build                                            |
 | `bun run build:bun`               | Bun (`bun --bun`) | Intentional Bun-runtime smoke test                                  |
 | `bun run preview`                 | Node 26           | Serve `dist/` locally                                               |
+| `bun run cv:build`                | Node 26           | Regenerate the English and Spanish CV PDFs                          |
 | `bun run sync`                    | Node 26           | Generate `.astro` types (run before lint/check on a fresh checkout) |
 | `bun run check`                   | Node 26           | Astro + TypeScript diagnostics                                      |
 | `bun run lint` / `lint:fix`       | Node 26           | ESLint                                                              |
@@ -60,7 +61,23 @@ Playwright's downloaded Chromium may lack system libraries. Use the system Chrom
 PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v chromium) bun run test:e2e
 ```
 
-On CI, `playwright install --with-deps chromium` provides a compatible browser.
+On CI, `playwright install --with-deps chromium` provides a compatible browser. The same override applies to `bun run cv:build`, which also needs Chromium.
+
+## CV PDFs
+
+The CV is authored as Markdown and rendered to two A4 PDFs with a clean, ATS-friendly layout.
+
+- **Sources:** `cv/CV.md` (English) and `cv/CV.es.md` (Spanish) are the content source of truth. Keep both in sync when the CV changes.
+- **Generator:** `scripts/generate-cv.mjs` renders each Markdown file to HTML with `marked`, embeds IBM Plex Sans, and prints to PDF through Playwright's Chromium.
+- **Outputs:** `public/cv/juan-manuel-lafuente-araiza-cv-en.pdf` and `public/cv/juan-manuel-lafuente-araiza-cv-es.pdf`, served as static assets and linked from the localized resume/contact pages.
+
+```bash
+bun run cv:build
+# NixOS / missing Playwright browsers:
+PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v chromium) bun run cv:build
+```
+
+Regenerate and commit the PDFs whenever the CV Markdown changes; the site build does not run this step. PDF bytes vary between Chromium runs, so commit the regenerated files rather than diffing them in CI.
 
 ## Project structure
 
@@ -78,7 +95,10 @@ src/
 ├── lib/                 Schemas, SEO, structured data, content, sitemap helpers
 ├── styles/              Design tokens, fonts, global CSS
 └── assets/              Optimized images, original font, OG source
+cv/                      CV source Markdown (en/es) — see “CV PDFs”
+scripts/                 CV PDF generator, asset generator, preview smoke test
 public/
+├── cv/                  Generated CV PDFs (EN/ES)
 ├── fonts/               Self-hosted DOS WOFF2 subset + license
 ├── og/                  Static Open Graph image
 ├── favicon.svg, apple-touch-icon.png
@@ -92,6 +112,7 @@ docs/                    Audit, PRD, SDD, decisions, privacy, roadmap
 ## Content authoring
 
 - **Projects:** add `src/content/projects/en/<slug>.mdx` and `src/content/projects/es/<slug>.mdx` with matching `slug` and `translationKey`.
+- **CV:** edit `cv/CV.md` and `cv/CV.es.md`, then run `bun run cv:build` and commit the regenerated PDFs.
 - **Professional data:** edit typed files in `src/data/`. Localized fields use `{ en, es }`.
 - **UI strings:** edit `src/i18n/ui.ts`; unit tests enforce EN/ES key parity.
 - Case-study fields (`problem`, `solution`, `architecture`, `challenges`, `outcomes`) are **optional** — only include verified information. Missing details are tracked in `docs/CONTENT_TODOS.md`.

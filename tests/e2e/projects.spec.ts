@@ -36,13 +36,33 @@ test('keeps commercial project details high level', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Architecture' })).toHaveCount(0);
 });
 
-test('resume page links to the external Google Drive CV', async ({ page }) => {
+test('resume page offers the English and Spanish CV PDFs', async ({ page }) => {
   await page.goto('/en/resume/');
 
-  const download = page.getByRole('link', { name: /Download CV/i }).first();
+  const download = page.getByRole('link', { name: /Download CV \(PDF\)/i }).first();
   await expect(download).toBeVisible();
-  await expect(download).toHaveAttribute('href', /drive\.google\.com/);
-  await expect(download).toHaveAttribute('target', '_blank');
-  await expect(download).toHaveAttribute('rel', /noopener/);
-  await expect(page.getByText(/Spanish CV file is not available yet/i)).toBeVisible();
+  await expect(download).toHaveAttribute('href', '/cv/juan-manuel-lafuente-araiza-cv-en.pdf');
+  await expect(download).toHaveAttribute('download', 'juan-manuel-lafuente-araiza-cv-en.pdf');
+
+  const spanish = page.getByRole('link', { name: /Download Spanish version/i }).first();
+  await expect(spanish).toBeVisible();
+  await expect(spanish).toHaveAttribute('href', '/cv/juan-manuel-lafuente-araiza-cv-es.pdf');
+
+  await expect(page.getByText(/available as a PDF in English and Spanish/i)).toBeVisible();
+  await expect(page.getByText(/Google Drive/i)).toHaveCount(0);
+});
+
+test('Spanish resume page offers the Spanish and English CV PDFs', async ({ page }) => {
+  await page.goto('/es/resume/');
+
+  const download = page.getByRole('link', { name: /Descargar CV \(PDF\)/i }).first();
+  await expect(download).toBeVisible();
+  await expect(download).toHaveAttribute('href', '/cv/juan-manuel-lafuente-araiza-cv-es.pdf');
+  await expect(download).toHaveAttribute('download', 'juan-manuel-lafuente-araiza-cv-es.pdf');
+
+  const english = page.getByRole('link', { name: /Descargar versión en inglés/i }).first();
+  await expect(english).toBeVisible();
+  await expect(english).toHaveAttribute('href', '/cv/juan-manuel-lafuente-araiza-cv-en.pdf');
+
+  await expect(page.getByText(/disponible en PDF en inglés y español/i)).toBeVisible();
 });

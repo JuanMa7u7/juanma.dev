@@ -20,6 +20,9 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
+const otherLocale: Locale = locale === 'en' ? 'es' : 'en';
+const resumeUrl = siteConfig.resumeUrls[locale];
+const resumeFileName = resumeUrl.split('/').pop() ?? resumeUrl;
 const site = Astro.site ?? siteConfig.defaultSiteUrl;
 const currentPath = Astro.url.pathname;
 const breadcrumbs = [{ label: t('nav.home'), href: '/' }, { label: t('nav.resume') }];
@@ -58,19 +61,23 @@ const coreSkills = skillCategories
       <p class="font-mono text-xs uppercase tracking-wider text-accent">{siteConfig.role}</p>
       <p class="mt-4 text-lg leading-8">{profile.summary[locale]}</p>
       <div class="mt-6 flex flex-wrap gap-3">
-        <RetroButton href={siteConfig.resumeUrl} target="_blank" rel="noopener noreferrer">
+        <RetroButton href={resumeUrl} download={resumeFileName}>
           <Download size={18} aria-hidden="true" />
           {t('resume.download')}
         </RetroButton>
-        <RetroButton href={localizePath(locale, '/contact/')} variant="secondary">
+        <RetroButton
+          href={siteConfig.resumeUrls[otherLocale]}
+          variant="secondary"
+          download={siteConfig.resumeUrls[otherLocale].split('/').pop()}
+        >
+          {t('resume.otherLanguage')}
+        </RetroButton>
+        <RetroButton href={localizePath(locale, '/contact/')} variant="ghost">
           <Mail size={18} aria-hidden="true" />
           {t('home.ctaContact')}
         </RetroButton>
       </div>
-      <div class="mt-6 grid gap-2 text-sm text-muted">
-        <p>{t('resume.source')}</p>
-        <p class="text-accent-secondary">{t('resume.spanishPending')}</p>
-      </div>
+      <p class="mt-6 text-sm text-muted">{t('resume.source')}</p>
     </Panel>
 
     <Panel class="p-6">

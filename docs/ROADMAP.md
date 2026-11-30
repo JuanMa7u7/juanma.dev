@@ -30,9 +30,9 @@ These items are intentionally excluded from MVP and must not be implemented with
 
 ## 4. Spanish resume
 
-- Generate or provide a real Spanish CV file.
-- Host under `/resume/` or link an approved external source.
-- Update `docs/CONTENT_TODOS.md` and resume page labels.
+- [x] Generate a real Spanish CV file (`cv/CV.es.md`).
+- [x] Host under `/resume/` as a locally served PDF linked per locale.
+- [x] Update `docs/CONTENT_TODOS.md` and resume page labels.
 
 ## 5. AI Engineering projects
 

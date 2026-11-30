@@ -61,7 +61,7 @@ This document is the task-level companion to `docs/PRD.md`, `docs/SDD.md`, and `
 - [x] UI translation dictionary with parity tests.
 - [x] Privacy redactions (phone, professional ID) and commercial review.
 - [x] SEO metadata, structured data, custom sitemap endpoint, robots, OG image.
-- [x] Resume links (external Google Drive; Spanish CV TODO).
+- [x] Resume links (locally hosted EN/ES CV PDFs generated from `cv/`).
 - Gate passed: content parity, schema validation, privacy tests pass.
 
 ## Phase 6 — Quality and optimization

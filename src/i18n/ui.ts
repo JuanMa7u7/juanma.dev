@@ -150,9 +150,9 @@ const en = {
 
   'resume.title': 'Resume',
   'resume.description': 'Professional summary and CV download.',
-  'resume.download': 'Download CV',
-  'resume.source': 'The current CV is available in English through Google Drive.',
-  'resume.spanishPending': 'A Spanish CV file is not available yet.',
+  'resume.download': 'Download CV (PDF)',
+  'resume.otherLanguage': 'Download Spanish version',
+  'resume.source': 'The CV is available as a PDF in English and Spanish.',
   'resume.contactCta': 'Prefer to talk? Contact me.',
 
   'contact.title': 'Contact',
@@ -327,9 +327,9 @@ const es = {
 
   'resume.title': 'Currículum',
   'resume.description': 'Resumen profesional y descarga de CV.',
-  'resume.download': 'Descargar CV',
-  'resume.source': 'El CV actual está disponible en inglés a través de Google Drive.',
-  'resume.spanishPending': 'Aún no hay un archivo de CV en español.',
+  'resume.download': 'Descargar CV (PDF)',
+  'resume.otherLanguage': 'Descargar versión en inglés',
+  'resume.source': 'El CV está disponible en PDF en inglés y español.',
   'resume.contactCta': '¿Prefieres hablar? Contáctame.',
 
   'contact.title': 'Contacto',
