@@ -15,16 +15,14 @@ export const profile = {
   } satisfies Localized<string>,
   about: {
     en: [
-      'My work has covered enterprise web applications, ERP systems, and SaaS products for telecommunications, banking, and business management.',
-      'I have owned architectural decisions such as monorepo consolidation, multi-tenant SaaS design, authentication, role-based permissions, and audit logging.',
-      'I enjoy working close to the problem: understanding the business constraint, shaping the technical solution, and delivering it in small, verifiable increments.',
-      'I am currently building practical experience with AI-assisted engineering workflows and exploring how LLM-based capabilities can improve software delivery.',
+      'I have worked on legacy-to-modern migrations, multi-tenant SaaS direction, and business-critical platforms where reliability and data integrity matter. That work has ranged from customer-facing banking systems to ERP modules and internal administrative tooling used by business teams.',
+      'I approach engineering by understanding the business constraint first, then shaping the technical solution and delivering it in small, verifiable increments. I care about clear architecture, reliable delivery, and building scalable, maintainable systems that remain understandable as they grow.',
+      'My foundation is full stack: React, Next.js, TypeScript, Node.js, and SQL Server, with practical experience in cloud infrastructure, containers, and CI/CD. I am building on that experience toward AI Engineering, starting with AI-assisted workflows and exploring how LLM-based capabilities can improve software delivery.',
     ],
     es: [
-      'Mi trabajo ha cubierto aplicaciones web empresariales, sistemas ERP y productos SaaS para telecomunicaciones, banca y gestión empresarial.',
-      'He participado en decisiones arquitectónicas como la consolidación en monorepo, el diseño SaaS multi-tenant, la autenticación, los permisos por roles y la auditoría.',
-      'Disfruto trabajar cerca del problema: entender la restricción de negocio, definir la solución técnica y entregarla en incrementos pequeños y verificables.',
-      'Actualmente estoy construyendo experiencia práctica con flujos de ingeniería asistidos por IA y explorando cómo las capacidades basadas en LLM pueden mejorar el desarrollo de software.',
+      'He trabajado en migraciones de sistemas legados, definición de productos SaaS multi-tenant y plataformas críticas de negocio donde importan la confiabilidad y la integridad de los datos. Esa experiencia abarca sistemas bancarios para clientes, módulos ERP y herramientas administrativas internas usadas por equipos de negocio.',
+      'Abordo la ingeniería entendiendo primero la restricción de negocio, luego definiendo la solución técnica y entregándola en incrementos pequeños y verificables. Me interesa una arquitectura clara, una entrega confiable y construir sistemas escalables y mantenibles que sigan siendo comprensibles a medida que crecen.',
+      'Mi base es full stack: React, Next.js, TypeScript, Node.js y SQL Server, con experiencia práctica en infraestructura en la nube, contenedores y CI/CD. Sobre esa base avanzo hacia la Ingeniería de IA, comenzando con flujos de trabajo asistidos por IA y explorando cómo las capacidades basadas en LLM pueden mejorar la entrega de software.',
     ],
   } satisfies Localized<string[]>,
   philosophy: {

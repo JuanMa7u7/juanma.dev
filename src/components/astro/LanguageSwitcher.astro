@@ -11,6 +11,8 @@ interface Props {
 
 const { locale, currentPath } = Astro.props;
 const t = useTranslations(locale);
+// The custom 404 has no locale-prefixed route; language links fall back to the locale home.
+const basePath = currentPath === '/404.html' ? '/' : currentPath;
 ---
 
 <nav class="flex items-center gap-1" aria-label={t('common.languageSwitch')}>
@@ -18,7 +20,7 @@ const t = useTranslations(locale);
   {(Object.keys(localeLabels) as Locale[]).map((target) => (
     <a
       class="nav-link min-h-9 px-2"
-      href={switchLocalePath(currentPath, target)}
+      href={switchLocalePath(basePath, target)}
       hreflang={target}
       lang={target}
       data-locale={target}

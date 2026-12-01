@@ -93,6 +93,8 @@ const en = {
   'home.status': 'System status',
   'home.locationLabel': 'Location',
   'home.availabilityLabel': 'Availability',
+  'home.terminalLabel': 'JM://HOME',
+  'home.portraitAlt': 'Pixel-art portrait of Juan Ma',
   'home.featuredTitle': 'Featured projects',
   'home.featuredDescription':
     'Selected engineering work across enterprise SaaS, banking, and infrastructure.',
@@ -100,6 +102,17 @@ const en = {
   'home.techDescription': 'Core tools and platforms used in day-to-day engineering work.',
   'home.aboutLink': 'More about me',
   'home.experienceLink': 'View experience',
+
+  'index.homeProjects': '01 / PROJECTS',
+  'index.homeStack': '02 / STACK',
+  'index.about': '01 / ABOUT',
+  'index.experience': '02 / EXPERIENCE',
+  'index.projects': '03 / PROJECTS',
+  'index.skills': '04 / SKILLS',
+  'index.ai': '05 / AI ENGINEERING',
+  'index.education': '06 / EDUCATION',
+  'index.resume': '07 / RESUME',
+  'index.contact': '08 / CONTACT',
 
   'about.title': 'About me',
   'about.description': 'Background, philosophy, interests, and direction.',
@@ -270,6 +283,8 @@ const es = {
   'home.status': 'Estado del sistema',
   'home.locationLabel': 'Ubicación',
   'home.availabilityLabel': 'Disponibilidad',
+  'home.terminalLabel': 'JM://INICIO',
+  'home.portraitAlt': 'Retrato en pixel art de Juan Ma',
   'home.featuredTitle': 'Proyectos destacados',
   'home.featuredDescription':
     'Trabajo de ingeniería seleccionado en SaaS empresarial, banca e infraestructura.',
@@ -277,6 +292,17 @@ const es = {
   'home.techDescription': 'Herramientas y plataformas principales del trabajo diario.',
   'home.aboutLink': 'Más sobre mí',
   'home.experienceLink': 'Ver experiencia',
+
+  'index.homeProjects': '01 / PROYECTOS',
+  'index.homeStack': '02 / TECNOLOGÍAS',
+  'index.about': '01 / SOBRE MÍ',
+  'index.experience': '02 / EXPERIENCIA',
+  'index.projects': '03 / PROYECTOS',
+  'index.skills': '04 / HABILIDADES',
+  'index.ai': '05 / INGENIERÍA DE IA',
+  'index.education': '06 / EDUCACIÓN',
+  'index.resume': '07 / CURRÍCULUM',
+  'index.contact': '08 / CONTACTO',
 
   'about.title': 'Sobre mí',
   'about.description': 'Trayectoria, filosofía, intereses y dirección.',
@@ -347,7 +373,7 @@ const es = {
   'notFound.home': 'Ir al inicio',
   'notFound.projects': 'Ver proyectos',
 
-  'footer.stack': 'Stack',
+  'footer.stack': 'Tecnologías',
   'footer.navigation': 'Navegación del pie',
 } satisfies Record<UiKey, string>;
 

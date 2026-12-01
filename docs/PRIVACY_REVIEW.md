@@ -100,3 +100,12 @@ Completed2026-11-30 against the built site and the real Cloudflare preview:
 - Domain ownership/DNS is unresolved; canonical host remains the verified temporary URL.
 - Future content additions must repeat this review.
 - Phone number was redacted from tracked `cv/CV.md`; if the repository is public, confirm that is the desired state.
+
+## 7. Refinement review (2026-11-30)
+
+Performed for the localization/content refinement pass.
+
+- Image assets inspected visually: `gasohub.jpg` and `gasohub-super-admin.jpg` are identical product logos; `banbajio.jpg` is a bank logo; `shifra-spa.jpg` is a brand image; `erp.jpg` is a generic ERP illustration; `nixos.png` is the NixOS logo; `profile.png` is the pixel-art portrait. No screenshots, dashboards, schemas, credentials, or customer data were found. Commercial assets remain archived and unreferenced; they are not copied into `dist/`.
+- GasoHub case study re-reviewed: high-level monorepo, Next.js/Prisma/SQL Server stack, Super Admin capabilities, and deployment-workflow claims retained. The shared-services architecture bullet was generalized; no schemas, endpoints, tenant/customer data, internal URLs, or security-sensitive implementation details remain.
+- BajíoNet and related banking content re-reviewed: internal C++/middleware, internal API references, and Nginx-rules/configuration-flags maintenance details were removed from `cv/CV.md`, `cv/CV.es.md`, and the Spanish experience content. Customer-facing capabilities and confidentiality notes remain.
+- Spanish CV source corrections were preserved; both CV PDFs regenerated from reviewed sources. PDFs were verified with `pdftotext` for locale and page count.

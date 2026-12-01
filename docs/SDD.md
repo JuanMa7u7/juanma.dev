@@ -23,7 +23,7 @@ scripts/                 CV PDF generator, asset generator, preview smoke test
 public/
 ├── cv/                  generated CV PDFs (EN/ES)
 ├── fonts/               self-hosted DOS WOFF2 + license
-├── og/                  static OG image
+├── og/                  localized EN/ES OG images
 ├── favicon.svg, apple-touch-icon.png
 └── _headers             Cloudflare security/cache headers
 tests/
@@ -46,7 +46,7 @@ tests/
 | `/en/education/`, `/es/education/` | Education |
 | `/en/resume/`, `/es/resume/` | Resume |
 | `/en/contact/`, `/es/contact/` | Contact |
-| `/404.html` | Custom bilingual not-found |
+| `/404.html` | Custom not-found (English copy with localized language links) |
 | `/robots.txt` | Generated from `Astro.site` |
 | `/sitemap-index.xml` | Localized sitemap |
 
@@ -56,13 +56,13 @@ Astro i18n uses `prefixDefaultLocale: true` with locales `en` and `es`. Route fi
 
 ### Separation of concerns
 
-- `src/data/site.ts`: global configuration, contact/social URLs, localized resume PDF URLs, availability.
+- `src/data/site.ts`: global configuration, contact/social URLs, localized resume PDF URLs, localized OG image paths, localized role/location, availability.
 - `cv/CV.md` and `cv/CV.es.md`: English and Spanish CV sources, rendered to `public/cv/*.pdf` by `scripts/generate-cv.mjs` (`bun run cv:build`).
-- `src/data/profile.ts`: professional positioning, summary, languages.
-- `src/data/experience.ts`: verified employment history and localized bullets.
-- `src/data/skills.ts`: skill categories with evidence tier (`established` or `developing`).
+- `src/data/profile.ts`: professional positioning, summary, and localized background/philosophy/interests/direction copy.
+- `src/data/experience.ts`: verified employment history with localized roles, periods, locations, and bullets.
+- `src/data/skills.ts`: skill categories with localized names, descriptions, and item labels; evidence tier (`established` or `developing`).
 - `src/data/education.ts`: degree, certificates, languages.
-- `src/data/ai.ts`: three AI evidence tiers.
+- `src/data/ai.ts`: three AI evidence tiers with localized titles, descriptions, and item labels.
 - `src/content/projects/{en,es}/*.mdx`: structured case studies plus optional narrative.
 - `src/i18n/ui.ts`: UI strings only.
 - `src/lib/schemas.ts`: Zod schemas shared by collections and unit tests.

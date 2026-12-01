@@ -74,8 +74,8 @@ const printCss = `
     margin: 0;
     color: #16181d;
     font-family: 'IBM Plex Sans', Arial, Helvetica, sans-serif;
-    font-size: 9.5pt;
-    line-height: 1.38;
+    font-size: 9.2pt;
+    line-height: 1.32;
   }
 
   h1 {
@@ -103,7 +103,7 @@ const printCss = `
   }
 
   h2 {
-    margin: 11pt 0 5pt;
+    margin: 9pt 0 3.5pt;
     padding-bottom: 3pt;
     border-bottom: 1px solid #b9bec8;
     font-size: 10.5pt;
@@ -114,7 +114,7 @@ const printCss = `
   }
 
   h3 {
-    margin: 9pt 0 1pt;
+    margin: 7.5pt 0 1pt;
     font-size: 10.2pt;
     font-weight: 700;
     line-height: 1.3;
@@ -127,7 +127,7 @@ const printCss = `
     font-size: 8.8pt;
   }
 
-  p { margin: 0 0 3.5pt; }
+  p { margin: 0 0 2.8pt; }
 
   ul {
     margin: 3pt 0 0;
@@ -135,7 +135,7 @@ const printCss = `
   }
 
   li {
-    margin: 0 0 2.2pt;
+    margin: 0 0 1.6pt;
     break-inside: avoid;
   }
 

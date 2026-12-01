@@ -12,6 +12,13 @@ await sharp(ogSvg, { density: 96 })
   .png({ compressionLevel: 9 })
   .toFile(path.join(root, 'public/og/juanma-og.png'));
 
+const ogEsSource = path.join(root, 'src/assets/og/juanma-og-es.svg');
+const ogEsSvg = await readFile(ogEsSource);
+await sharp(ogEsSvg, { density: 96 })
+  .resize(1200, 630)
+  .png({ compressionLevel: 9 })
+  .toFile(path.join(root, 'public/og/juanma-og-es.png'));
+
 const faviconSvg = await readFile(faviconSource);
 await sharp(faviconSvg, { density: 96 })
   .resize(180, 180)

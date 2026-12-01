@@ -100,7 +100,7 @@ scripts/                 CV PDF generator, asset generator, preview smoke test
 public/
 ├── cv/                  Generated CV PDFs (EN/ES)
 ├── fonts/               Self-hosted DOS WOFF2 subset + license
-├── og/                  Static Open Graph image
+├── og/                  Localized Open Graph images (EN/ES)
 ├── favicon.svg, apple-touch-icon.png
 └── _headers             Cloudflare security/cache headers
 tests/
