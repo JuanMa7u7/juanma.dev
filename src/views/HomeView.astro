@@ -32,8 +32,8 @@ const seo = buildSeo({
   path: '/',
   title: t('meta.home.title'),
   description: t('meta.home.description'),
-  image: '/og/juanma-og.png',
-  imageAlt: 'Juan Ma — Full Stack Engineer',
+  image: siteConfig.ogImages[locale],
+  imageAlt: `${siteConfig.name} — ${t('home.title')}`,
 });
 const structuredData = personWebSiteJsonLd(site, locale);
 const featured = await getFeaturedProjects(locale);
@@ -45,9 +45,9 @@ const highlights = skillCategories
 
 <PageLayout locale={locale} seo={seo} structuredData={structuredData} currentPath={currentPath}>
   <section class="grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
-    <TerminalWindow label="JM://HOME" status={t('home.kicker')}>
+    <TerminalWindow label={t('home.terminalLabel')} status={t('home.kicker')}>
       <p class="font-mono text-sm uppercase tracking-widest text-accent">{t('home.kicker')}</p>
-      <h1 class="mt-4 text-4xl md:text-6xl">
+      <h1 class="mt-4 text-3xl sm:text-4xl md:text-6xl">
         {t('home.title')}
         <br />
         <span class="text-accent">{t('home.headline')}</span>
@@ -65,7 +65,7 @@ const highlights = skillCategories
       <StatusBar
         class="mt-8"
         items={[
-          { label: t('home.locationLabel'), value: siteConfig.location },
+          { label: t('home.locationLabel'), value: siteConfig.location[locale] },
           { label: t('home.availabilityLabel'), value: siteConfig.availability[locale] },
         ]}
       />
@@ -74,7 +74,7 @@ const highlights = skillCategories
     <div class="panel flex items-center justify-center p-6">
       <Image
         src={profileImage}
-        alt="Pixel-art portrait of Juan Ma"
+        alt={t('home.portraitAlt')}
         width={240}
         height={360}
         loading="eager"
@@ -85,7 +85,7 @@ const highlights = skillCategories
 
   <section class="mt-20">
     <SectionHeader
-      index="01 / PROJECTS"
+      index={t('index.homeProjects')}
       title={t('home.featuredTitle')}
       description={t('home.featuredDescription')}
     />
@@ -103,7 +103,7 @@ const highlights = skillCategories
 
   <section class="mt-20">
     <SectionHeader
-      index="02 / STACK"
+      index={t('index.homeStack')}
       title={t('home.techTitle')}
       description={t('home.techDescription')}
     />
@@ -120,7 +120,7 @@ const highlights = skillCategories
           </div>
           <p class="mt-3 text-sm text-muted">{category.description[locale]}</p>
           <div class="mt-4 flex flex-wrap gap-2">
-            {category.items.slice(0, 8).map((item) => (
+            {category.items[locale].slice(0, 8).map((item) => (
               <TechnologyBadge label={item} />
             ))}
           </div>

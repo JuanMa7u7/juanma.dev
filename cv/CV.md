@@ -45,9 +45,9 @@ April 2025 – Present | Remote
 May 2022 – December 2024 | On-site
 
 - Developed and maintained the bank's customer-facing web banking platform, focusing on business banking functionality including transfers, payments, permissions, and enterprise banking workflows.
-- Built features across a jQuery and React frontend, a SQL Server data layer, Docker-packaged applications, and internal C++ services and middleware.
-- Developed internal API integrations supporting customer-facing banking functionality.
-- Designed and implemented a maintenance-mode mechanism for the production banking platform using Nginx rules and configuration flags, enabling controlled maintenance windows during deployments and service updates.
+- Built features across a jQuery and React frontend, a SQL Server data layer, and Docker-packaged applications.
+- Developed service integrations supporting customer-facing banking functionality.
+- Designed and implemented a controlled maintenance-mode capability for the production banking platform, enabling controlled maintenance windows during deployments and service updates.
 - Built a web-based demo of the bank's mobile banking experience, translating mobile functionality into an interactive web environment.
 - Delivered features, unit tests, and deployments within an eight-person team (three developers) using Git-based development workflows.
 

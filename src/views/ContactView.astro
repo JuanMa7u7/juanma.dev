@@ -43,7 +43,7 @@ const githubLabel = siteConfig.github.replace(/^https?:\/\/(www\.)?github\.com\/
   <div class="mt-8">
     <SectionHeader
       level="h1"
-      index="08 / CONTACT"
+      index={t('index.contact')}
       title={t('contact.title')}
       description={t('contact.description')}
     />
@@ -101,7 +101,7 @@ const githubLabel = siteConfig.github.replace(/^https?:\/\/(www\.)?github\.com\/
             <p class="font-mono text-xs uppercase tracking-wider text-muted">
               {t('contact.location')}
             </p>
-            <p class="mt-1">{siteConfig.location}</p>
+            <p class="mt-1">{siteConfig.location[locale]}</p>
           </div>
         </li>
       </ul>

@@ -21,7 +21,7 @@ const t = useTranslations(locale);
           <p class="font-mono text-xs uppercase tracking-wider text-accent">{experience.company}</p>
           <h3 class="mt-1 text-2xl">{experience.role[locale]}</h3>
           <p class="mt-1 text-sm text-muted">
-            {experience.period} · {experience.location[locale]}
+            {experience.period[locale]} · {experience.location[locale]}
           </p>
         </div>
         {experience.id === 'gaso-comunicaciones' && (

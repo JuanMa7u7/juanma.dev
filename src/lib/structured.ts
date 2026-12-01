@@ -7,6 +7,29 @@ import { localizePath } from '../i18n/utils.ts';
 const personId = (site: string | URL) => `${absoluteUrl(site, '/')}#person`;
 const websiteId = (site: string | URL) => `${absoluteUrl(site, '/')}#website`;
 
+const knowsAbout: Record<Locale, string[]> = {
+  en: [
+    'Full Stack Development',
+    'Enterprise SaaS Architecture',
+    'React',
+    'TypeScript',
+    'Node.js',
+    'SQL Server',
+    'Cloud platforms',
+    'AI-assisted engineering',
+  ],
+  es: [
+    'Desarrollo Full Stack',
+    'Arquitectura SaaS empresarial',
+    'React',
+    'TypeScript',
+    'Node.js',
+    'SQL Server',
+    'Plataformas en la nube',
+    'Ingeniería asistida por IA',
+  ],
+};
+
 export function personWebSiteJsonLd(site: string | URL, locale: Locale): StructuredData[] {
   return [
     {
@@ -16,7 +39,7 @@ export function personWebSiteJsonLd(site: string | URL, locale: Locale): Structu
       name: siteConfig.fullName,
       alternateName: [siteConfig.name],
       url: absoluteUrl(site, localizePath(locale, '/')),
-      jobTitle: siteConfig.role,
+      jobTitle: siteConfig.role[locale],
       email: `mailto:${siteConfig.email}`,
       sameAs: [siteConfig.linkedin, siteConfig.github],
       address: {
@@ -26,16 +49,7 @@ export function personWebSiteJsonLd(site: string | URL, locale: Locale): Structu
         addressCountry: 'MX',
       },
       knowsLanguage: ['es', 'en'],
-      knowsAbout: [
-        'Full Stack Development',
-        'Enterprise SaaS Architecture',
-        'React',
-        'TypeScript',
-        'Node.js',
-        'SQL Server',
-        'Cloud platforms',
-        'AI-assisted engineering',
-      ],
+      knowsAbout: knowsAbout[locale],
     },
     {
       '@context': 'https://schema.org',

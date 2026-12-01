@@ -44,7 +44,7 @@ const structuredData = [
   <div class="mt-8">
     <SectionHeader
       level="h1"
-      index="06 / EDUCATION"
+      index={t('index.education')}
       title={t('education.title')}
       description={t('education.description')}
     />
@@ -54,7 +54,7 @@ const structuredData = [
     <div class="flex items-start gap-4">
       <GraduationCap size={28} class="mt-1 shrink-0 text-accent" aria-hidden="true" />
       <div>
-        <h2 class="text-2xl">{education.degree[locale]}</h2>
+        <h2 class="text-lg break-words sm:text-2xl">{education.degree[locale]}</h2>
         <p class="mt-2 text-muted">{education.institution}</p>
       </div>
     </div>

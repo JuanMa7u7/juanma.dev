@@ -8,7 +8,10 @@ export const experiences: Experience[] = [
       es: 'Desarrollador Full Stack',
     },
     company: 'Gaso Comunicaciones',
-    period: 'Apr 2025 – Present',
+    period: {
+      en: 'Apr 2025 – Present',
+      es: 'Abr 2025 – Presente',
+    },
     location: {
       en: 'Remote',
       es: 'Remoto',
@@ -34,7 +37,7 @@ export const experiences: Experience[] = [
         'Construí paneles de control e interfaces CRUD basadas en datos con filtros, tablas, gráficas y métricas visuales.',
         'Gestioné migraciones de SQL Server y procedimientos almacenados, y optimicé consultas sobre conjuntos de datos grandes.',
         'Participé en Shifra Spa, un sistema de gestión de citas y sitio web construido con TypeScript, Next.js, Supabase, Tailwind CSS y AWS Amplify.',
-        'Trabajé con Azure SQL Database y servicios de AWS, contenedorizaron aplicaciones con Docker y preparé flujos de despliegue con GitHub Actions.',
+        'Trabajé con Azure SQL Database y servicios de AWS, realicé la contenedorización de aplicaciones con Docker y preparé flujos de despliegue con GitHub Actions.',
       ],
     },
     technologies: [
@@ -56,7 +59,10 @@ export const experiences: Experience[] = [
       es: 'Desarrollador Web (Full Stack)',
     },
     company: 'Banco del Bajío',
-    period: 'May 2022 – Dec 2024',
+    period: {
+      en: 'May 2022 – Dec 2024',
+      es: 'May 2022 – Dic 2024',
+    },
     location: {
       en: 'On-site',
       es: 'Presencial',
@@ -65,16 +71,16 @@ export const experiences: Experience[] = [
       en: [
         'Developed and maintained the bank customer-facing web banking platform, focusing on business banking functionality including transfers, payments, permissions, and enterprise banking workflows.',
         'Built features across a jQuery and React frontend with a SQL Server data layer and Docker-packaged applications.',
-        'Developed internal API integrations supporting customer-facing banking functionality.',
-        'Designed and implemented a maintenance-mode mechanism for the production banking platform using Nginx rules and configuration flags.',
+        'Developed service integrations supporting customer-facing banking functionality.',
+        'Designed and implemented a controlled maintenance-mode capability for the production banking platform.',
         'Built a web-based demo of the bank mobile banking experience.',
         'Delivered features, unit tests, and deployments within an eight-person team using Git-based development workflows.',
       ],
       es: [
         'Desarrollé y mantuve la plataforma de banca electrónica dirigida a clientes del banco, con foco en funcionalidades de banca empresarial como transferencias, pagos, permisos y flujos bancarios corporativos.',
         'Construí funcionalidades en un frontend con jQuery y React, una capa de datos con SQL Server y aplicaciones empaquetadas con Docker.',
-        'Desarrollé integraciones internas de APIs que soportan funcionalidades bancarias dirigidas a clientes.',
-        'Diseñé e implementé un mecanismo de modo de mantenimiento para la plataforma bancaria en producción usando reglas de Nginx y banderas de configuración.',
+        'Desarrollé integraciones de servicios que soportan funcionalidades bancarias dirigidas a clientes.',
+        'Diseñé e implementé un mecanismo de modo de mantenimiento controlado para la plataforma bancaria en producción.',
         'Construí una demo web de la experiencia de banca móvil del banco.',
         'Entregué funcionalidades, pruebas unitarias y despliegues dentro de un equipo de ocho personas usando flujos de desarrollo basados en Git.',
       ],
@@ -88,7 +94,10 @@ export const experiences: Experience[] = [
       es: 'Desarrollador Full Stack',
     },
     company: 'Flecha Digital',
-    period: 'Jun 2019 – Feb 2022',
+    period: {
+      en: 'Jun 2019 – Feb 2022',
+      es: 'Jun 2019 – Feb 2022',
+    },
     location: {
       en: 'On-site',
       es: 'Presencial',

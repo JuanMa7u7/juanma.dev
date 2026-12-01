@@ -40,7 +40,7 @@ const structuredData = [
 ];
 const coreSkills = skillCategories
   .filter((category) => ['frontend', 'backend', 'databases', 'cloud'].includes(category.id))
-  .flatMap((category) => category.items)
+  .flatMap((category) => category.items[locale])
   .slice(0, 12);
 ---
 
@@ -50,7 +50,7 @@ const coreSkills = skillCategories
   <div class="mt-8">
     <SectionHeader
       level="h1"
-      index="07 / RESUME"
+      index={t('index.resume')}
       title={t('resume.title')}
       description={t('resume.description')}
     />
@@ -58,7 +58,9 @@ const coreSkills = skillCategories
 
   <div class="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
     <Panel class="p-6">
-      <p class="font-mono text-xs uppercase tracking-wider text-accent">{siteConfig.role}</p>
+      <p class="font-mono text-xs uppercase tracking-wider text-accent">
+        {siteConfig.role[locale]}
+      </p>
       <p class="mt-4 text-lg leading-8">{profile.summary[locale]}</p>
       <div class="mt-6 flex flex-wrap gap-3">
         <RetroButton href={resumeUrl} download={resumeFileName}>

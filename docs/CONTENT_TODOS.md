@@ -8,8 +8,8 @@ This file records missing or unresolved content. Nothing here is invented or sil
 
 - [ ] Public screenshot or authorized cover image (default: abstract cover).
 - [ ] Demo/repository link if publishable.
-- [ ] Start date for the SaaS migration phase; current period is "2025 – Present".
-- [ ] Confirm which architecture details are safe to publish. Default: high-level only.
+- [x] Start date known: period is "Apr 2025 – Present"; exact SaaS migration phase start month is not separately documented.
+- [x] Confirmed high-level only: architecture bullets retain monorepo, Next.js/Prisma/SQL Server, shared application services; no schemas, endpoints, tenant data, or screenshots.
 - [ ] Confirm publication of company/product name and logo.
 
 ### Fatrian ERP
@@ -24,7 +24,7 @@ This file records missing or unresolved content. Nothing here is invented or sil
 - [ ] Confirm publication basis for the bank name and public link.
 - [ ] Confirm which public-facing features may be described.
 - [ ] Do not publish internal architecture, middleware, customer data, or bank internals.
-- [ ] Confirm whether C++/internal services should be omitted from the public tech list.
+- [x] C++/internal services, middleware, and Nginx-specific maintenance details removed from public CV and experience content.
 
 ### Shifra Spa
 
@@ -40,7 +40,16 @@ This file records missing or unresolved content. Nothing here is invented or sil
 ## Resume
 
 - [x] English and Spanish CV PDFs are generated from `cv/CV.md` and `cv/CV.es.md` and hosted locally under `/cv/`.
-- [ ] Review the Spanish wording in `cv/CV.es.md` with the user before publishing.
+- [x] Spanish CV wording corrections are applied in `cv/CV.es.md`; both PDFs were regenerated from the reviewed sources (2026-11-30).
+- [x] Resume links verified 2026-11-30: both local PDFs exist, are 2-page PDFs with distinct content, are labeled by locale, and both production URLs return HTTP 200.
+- [x] Bank-internal C++/middleware and Nginx-specific maintenance details were generalized in both CV sources and the Spanish experience content.
+
+## Localization
+
+- [x] Spanish UI pass completed: section indices, status labels, location, resume role, footer stack label, home terminal label/alt text, and descriptive skill/AI labels are localized.
+- [x] Technology, framework, language, and official product names remain untranslated in Spanish.
+- [x] Internal links re-audited: breadcrumb links now resolve to the localized route, and language switching from `/404.html` falls back to the locale home instead of a non-existent path.
+- [ ] The custom 404 page remains English-only; localizing it requires a separate edge/server decision.
 
 ## AI Engineering
 

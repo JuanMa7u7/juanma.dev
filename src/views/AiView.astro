@@ -41,7 +41,7 @@ const structuredData = [
   <div class="mt-8">
     <SectionHeader
       level="h1"
-      index="05 / AI ENGINEERING"
+      index={t('index.ai')}
       title={t('ai.title')}
       description={t('ai.description')}
     />
@@ -68,7 +68,7 @@ const structuredData = [
         <h2 class="mt-3 text-2xl">{tier.title[locale]}</h2>
         <p class="mt-3 text-sm leading-6 text-muted">{tier.description[locale]}</p>
         <ul class="mt-5 grid gap-2">
-          {tier.items.map((item) => (
+          {tier.items[locale].map((item) => (
             <li>
               <TechnologyBadge label={item} />
             </li>

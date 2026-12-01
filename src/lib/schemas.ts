@@ -46,7 +46,7 @@ export const experienceSchema = z.object({
   id: z.string().min(1),
   role: z.object({ en: z.string().min(1), es: z.string().min(1) }),
   company: z.string().min(1),
-  period: z.string().min(1),
+  period: z.object({ en: z.string().min(1), es: z.string().min(1) }),
   location: z.object({ en: z.string().min(1), es: z.string().min(1) }),
   bullets: z.object({
     en: z.array(z.string().min(1)).min(1),
@@ -62,7 +62,10 @@ export const skillCategorySchema = z.object({
   name: z.object({ en: z.string().min(1), es: z.string().min(1) }),
   description: z.object({ en: z.string().min(1), es: z.string().min(1) }),
   tier: z.enum(['established', 'developing']),
-  items: z.array(z.string().min(1)).min(1),
+  items: z.object({
+    en: z.array(z.string().min(1)).min(1),
+    es: z.array(z.string().min(1)).min(1),
+  }),
 });
 
 export type SkillCategory = z.infer<typeof skillCategorySchema>;
@@ -88,7 +91,10 @@ export const aiTierSchema = z.object({
   id: z.string().min(1),
   title: z.object({ en: z.string().min(1), es: z.string().min(1) }),
   description: z.object({ en: z.string().min(1), es: z.string().min(1) }),
-  items: z.array(z.string().min(1)).min(1),
+  items: z.object({
+    en: z.array(z.string().min(1)).min(1),
+    es: z.array(z.string().min(1)).min(1),
+  }),
 });
 
 export type AiTier = z.infer<typeof aiTierSchema>;

@@ -43,7 +43,7 @@ const developing = skillCategories.filter((category) => category.tier === 'devel
   <div class="mt-8">
     <SectionHeader
       level="h1"
-      index="04 / SKILLS"
+      index={t('index.skills')}
       title={t('skills.title')}
       description={t('skills.description')}
     />
@@ -58,7 +58,7 @@ const developing = skillCategories.filter((category) => category.tier === 'devel
         <h2 class="text-xl">{category.name[locale]}</h2>
         <p class="mt-2 text-sm leading-6 text-muted">{category.description[locale]}</p>
         <div class="mt-4 flex flex-wrap gap-2">
-          {category.items.map((item) => (
+          {category.items[locale].map((item) => (
             <TechnologyBadge label={item} />
           ))}
         </div>
@@ -75,7 +75,7 @@ const developing = skillCategories.filter((category) => category.tier === 'devel
         <h2 class="text-xl">{category.name[locale]}</h2>
         <p class="mt-2 text-sm leading-6 text-muted">{category.description[locale]}</p>
         <div class="mt-4 flex flex-wrap gap-2">
-          {category.items.map((item) => (
+          {category.items[locale].map((item) => (
             <TechnologyBadge label={item} />
           ))}
         </div>
